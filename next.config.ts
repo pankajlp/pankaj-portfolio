@@ -22,12 +22,27 @@ const movedPaths = [
   "/insights/mcp-in-production-what-it-takes-to-ship-reliable-agents",
 ];
 
+// pharmacare.nordneuron.com is the public PharmaCare demo. It runs on its own machine behind Tailscale Funnel; this
+// project only forwards that host's requests there (Funnel cannot serve a custom domain itself).
+const PHARMACARE_HOST = "pharmacare.nordneuron.com";
+const PHARMACARE_ORIGIN = "https://pharmacare.tail341e11.ts.net";
+
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/:path*", has: [{ type: "host", value: PHARMACARE_HOST }], destination: `${PHARMACARE_ORIGIN}/:path*` },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async redirects() {
     // Temporary (307) until the personal site's final address is settled;
     // switch to permanent once it is.
     return movedPaths.map((path) => ({
       source: path,
+      missing: [{ type: "host" as const, value: PHARMACARE_HOST }],
       destination: `${PERSONAL_SITE}${path}`,
       permanent: false,
     }));
