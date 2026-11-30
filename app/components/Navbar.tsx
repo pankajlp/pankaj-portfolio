@@ -68,7 +68,7 @@ export default function Navbar() {
 
   return (
     <>
-      <a href="#main" className="skip btn btn-sm">Skip to content</a>
+      <a href="#main" className="skip">Skip to content</a>
       <nav
         aria-label="Primary"
         className={`fixed top-0 left-0 w-full z-[300] bg-paper border-b transition-colors duration-200 ${scrolled || menuOpen ? "border-rule-2" : "border-rule"}`}

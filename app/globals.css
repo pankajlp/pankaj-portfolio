@@ -29,8 +29,8 @@ body { text-rendering: optimizeLegibility; }
 
 @layer components {
   .wrap { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
-  .skip { position: absolute; left: var(--space-md); top: -100px; z-index: var(--z-tooltip); }
-  .skip:focus { top: var(--space-md); }
+  .skip { position: absolute; left: var(--space-md); top: -100px; z-index: var(--z-tooltip); padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-rule-2); border-radius: var(--radius-control); background: var(--color-paper); color: var(--color-ink); font-size: var(--text-sm); font-weight: 600; box-shadow: 0 4px 12px rgb(23 32 43 / 0.14); }
+  .skip:focus-visible { top: var(--space-md); }
   .section { padding-block: var(--section-gap-s); }
   .section-l { padding-block: var(--section-gap); }
   .band { background: var(--color-paper-2); color: var(--color-ink); border-block: 1px solid var(--color-rule); }
