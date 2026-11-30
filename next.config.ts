@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 // Personal tools and general-AI writing moved off nordneuron.com so the site
 // stays focused on freight / supply-chain AI. Paths are identical on the new
 // site, so each old URL forwards to its exact counterpart.
-const PERSONAL_SITE = "https://pankaj-labs.vercel.app";
+const PERSONAL_SITE = "https://pankaj.nordneuron.com";
 
 const movedPaths = [
   "/labs/job-tailor",
@@ -38,13 +38,12 @@ const nextConfig: NextConfig = {
     };
   },
   async redirects() {
-    // Temporary (307) until the personal site's final address is settled;
-    // switch to permanent once it is.
+    // Permanent (308): pankaj.nordneuron.com is the personal site's final address.
     return movedPaths.map((path) => ({
       source: path,
       missing: [{ type: "host" as const, value: PHARMACARE_HOST }],
       destination: `${PERSONAL_SITE}${path}`,
-      permanent: false,
+      permanent: true,
     }));
   },
 };
