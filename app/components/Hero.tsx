@@ -14,8 +14,8 @@ export default function Hero() {
             Every RFQ, priced from your own rates.
           </h1>
           <p className="lead mt-6 text-ink-2">
-            Excel, PDF or a line in an email: NordNeuron turns it into a clean lane table and matches
-            each lane to the nearest rate in your history. Built for Indian forwarders and NVOCCs.
+            Excel, PDF or a line in an email: RFQ Intelligence turns it into a clean lane table and
+            matches each lane to the nearest rate in your history. Built for Indian forwarders and NVOCCs.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href="/rfq#pilot" className="btn">Try it free on 5 RFQs</Link>

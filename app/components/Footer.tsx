@@ -5,10 +5,12 @@ import { Mail } from "lucide-react";
 import TransitionLink from "./TransitionLink";
 
 const LINKS = [
-  { label: "RFQ pilot", href: "/rfq" },
-  { label: "Work", href: "/#work" },
-  { label: "Labs", href: "/labs" },
+  { label: "RFQ Intelligence", href: "/products/rfq-intelligence" },
+  { label: "PharmaCare", href: "/products/pharmacare" },
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
   { label: "Insights", href: "/insights" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 

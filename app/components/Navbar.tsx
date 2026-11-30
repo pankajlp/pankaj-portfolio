@@ -3,65 +3,40 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import TransitionLink from "./TransitionLink";
 
-type NavItem = {
-  label: string;
-  href: string;
-  /** id of the on-homepage section this links to, if any */
-  section?: string;
-};
-
-// The offer leads; Labs lives in the footer so the bar stays about freight.
-const NAV_ITEMS: NavItem[] = [
-  { label: "RFQ pilot", href: "/rfq" },
-  { label: "Work", href: "/#work", section: "work" },
-  { label: "Insights", href: "/insights" },
-  { label: "Contact", href: "/contact" },
+const PRODUCTS = [
+  { label: "RFQ Intelligence", detail: "For freight forwarders", href: "/products/rfq-intelligence" },
+  { label: "PharmaCare Intelligence", detail: "For pharma access and safety teams", href: "/products/pharmacare" },
 ];
 
+const NAV_ITEMS = [
+  { label: "Services", href: "/services" },
+  { label: "Work", href: "/work" },
+  { label: "Insights", href: "/insights" },
+  { label: "About", href: "/about" },
+];
+
+// Freight pages keep the pilot as the one action; everywhere else it's a project enquiry.
+const FREIGHT_PATHS = ["/products/rfq-intelligence", "/rfq", "/projects", "/case-studies"];
+
 export default function Navbar() {
-  const navRef = useRef<HTMLElement | null>(null);
   const pathname = usePathname();
-
   const [scrolled, setScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
+  const productsRef = useRef<HTMLDivElement | null>(null);
 
-  // Shrink / solidify the bar once the user scrolls past the hero fold.
+  const freight = FREIGHT_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
+  const cta = freight ? { label: "Try it free", href: "/rfq#pilot" } : { label: "Start a project", href: "/contact" };
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  // Scrollspy: highlight the section currently in view (homepage only).
-  // Off the homepage we simply don't observe; `isActive` already gates the
-  // highlight on `pathname === "/"`, so the last value is never shown.
-  useEffect(() => {
-    if (pathname !== "/") return;
-
-    const ids = ["work"];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible) setActiveSection(visible.target.id);
-        // Clear the highlight once the section has scrolled out of view.
-        else if (entries.every((e) => !e.isIntersecting)) setActiveSection("");
-      },
-      { rootMargin: "-45% 0px -45% 0px", threshold: [0, 0.25, 0.5, 1] }
-    );
-
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
-  }, [pathname]);
 
   // Lock body scroll while the mobile menu is open.
   useEffect(() => {
@@ -71,16 +46,30 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
-  const isActive = (item: NavItem) => {
-    if (item.section) return pathname === "/" && activeSection === item.section;
-    return pathname === item.href || pathname.startsWith(`${item.href}/`);
-  };
+  // Close the Products menu on outside click or Escape.
+  useEffect(() => {
+    if (!productsOpen) return;
+    const onDown = (e: MouseEvent) => {
+      if (!productsRef.current?.contains(e.target as Node)) setProductsOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setProductsOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [productsOpen]);
+
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const productsActive = PRODUCTS.some((p) => isActive(p.href)) || pathname === "/rfq";
 
   return (
     <>
       <a href="#main" className="skip btn btn-sm">Skip to content</a>
       <nav
-        ref={navRef}
         aria-label="Primary"
         className={`fixed top-0 left-0 w-full z-[300] bg-paper border-b transition-colors duration-200 ${scrolled || menuOpen ? "border-rule-2" : "border-rule"}`}
       >
@@ -90,15 +79,43 @@ export default function Navbar() {
           </TransitionLink>
 
           <div className="hidden lg:flex items-center gap-1">
+            <div ref={productsRef} className="relative">
+              <button
+                type="button"
+                className="nav-link gap-1"
+                aria-expanded={productsOpen}
+                aria-controls="products-menu"
+                aria-current={productsActive ? "true" : undefined}
+                onClick={() => setProductsOpen((v) => !v)}
+              >
+                Products <ChevronDown size={14} aria-hidden="true" className={`transition-transform duration-200 ${productsOpen ? "rotate-180" : ""}`} />
+              </button>
+              {productsOpen && (
+                <div id="products-menu" className="panel absolute left-0 top-full mt-2 w-80 p-2 shadow-[0_12px_32px_rgb(23_32_43/0.12)]">
+                  {PRODUCTS.map((p) => (
+                    <TransitionLink
+                      key={p.href}
+                      href={p.href}
+                      onClick={() => setProductsOpen(false)}
+                      className="block rounded-[var(--radius-control)] px-3 py-2.5 hover:bg-paper-3"
+                      aria-current={isActive(p.href) ? "page" : undefined}
+                    >
+                      <span className="block font-semibold text-ink">{p.label}</span>
+                      <span className="block meta">{p.detail}</span>
+                    </TransitionLink>
+                  ))}
+                </div>
+              )}
+            </div>
             {NAV_ITEMS.map((item) => (
-              <TransitionLink key={item.label} href={item.href} className="nav-link" aria-current={isActive(item) ? "true" : undefined}>
+              <TransitionLink key={item.label} href={item.href} className="nav-link" aria-current={isActive(item.href) ? "page" : undefined}>
                 {item.label}
               </TransitionLink>
             ))}
           </div>
 
           <div className="flex items-center gap-2">
-            <TransitionLink href="/rfq#pilot" className="hidden sm:inline-flex btn btn-sm">Try it free</TransitionLink>
+            <TransitionLink href={cta.href} className="hidden sm:inline-flex btn btn-sm">{cta.label}</TransitionLink>
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
@@ -120,23 +137,36 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[290] lg:hidden bg-paper pt-[var(--nav-h)]"
+            className="fixed inset-0 z-[290] lg:hidden bg-paper pt-[var(--nav-h)] overflow-y-auto"
           >
-            <nav aria-label="Menu" className="wrap flex flex-col h-full py-8">
+            <nav aria-label="Menu" className="wrap flex flex-col py-8">
+              <p className="meta m-0 mb-1">Products</p>
+              <div className="rows mb-6">
+                {PRODUCTS.map((p) => (
+                  <TransitionLink
+                    key={p.href}
+                    href={p.href}
+                    onClick={() => setMenuOpen(false)}
+                    className={`block py-3 font-display text-2xl ${isActive(p.href) ? "text-accent" : "text-ink"}`}
+                  >
+                    {p.label}
+                  </TransitionLink>
+                ))}
+              </div>
               <div className="rows">
                 {NAV_ITEMS.map((item) => (
                   <TransitionLink
                     key={item.label}
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
-                    aria-current={isActive(item) ? "true" : undefined}
-                    className={`block py-4 font-display text-3xl transition-colors duration-200 hover:text-accent-2 active:text-accent ${isActive(item) ? "text-accent" : "text-ink"}`}
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                    className={`block py-3 font-display text-2xl ${isActive(item.href) ? "text-accent" : "text-ink"}`}
                   >
                     {item.label}
                   </TransitionLink>
                 ))}
               </div>
-              <TransitionLink href="/rfq#pilot" onClick={() => setMenuOpen(false)} className="btn mt-10 self-start">Try it free on 5 RFQs</TransitionLink>
+              <TransitionLink href={cta.href} onClick={() => setMenuOpen(false)} className="btn mt-10 self-start">{cta.label}</TransitionLink>
             </nav>
           </motion.div>
         )}
@@ -145,7 +175,7 @@ export default function Navbar() {
   );
 }
 
-/* Brand mark tuned for a dark ground with a gold-lit core. */
+/* Brand mark: hexagon network with a signal-yellow core. */
 function NordNeuronMark() {
   const edges = [[24, 10, 24, 23], [24, 23, 35, 29], [24, 23, 13, 29], [35, 17, 24, 23], [13, 17, 24, 23]];
   const nodes = [[24, 10], [35, 17], [35, 29], [24, 36], [13, 29], [13, 17]];

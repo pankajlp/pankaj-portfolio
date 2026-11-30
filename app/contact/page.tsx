@@ -1,18 +1,21 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Mail } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import TransitionLink from "../components/TransitionLink";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
+// What the enquiry is about. Product pages link here with ?topic=… to preselect.
 const challengeOptions = [
-  "Reporting & Dashboarding",
-  "Workflow Automation",
-  "AI Use Cases",
-  "Operational Visibility",
-  "Other",
+  "RFQ Intelligence",
+  "PharmaCare Intelligence",
+  "AI agent or copilot",
+  "Data and analytics",
+  "Website or web app",
+  "AI evaluation or audit",
+  "Something else",
 ];
 
 const nextSteps = [
@@ -45,7 +48,14 @@ export default function ContactPage() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [selectedChallenge, setSelectedChallenge] = useState("");
+  // ?topic=… from a product page preselects a topic until the visitor picks one.
+  const urlTopic = useSyncExternalStore(
+    () => () => {},
+    () => new URLSearchParams(window.location.search).get("topic") ?? "",
+    () => "",
+  );
+  const [pickedChallenge, setSelectedChallenge] = useState<string | null>(null);
+  const selectedChallenge = pickedChallenge ?? (challengeOptions.includes(urlTopic) ? urlTopic : "");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -154,10 +164,13 @@ export default function ContactPage() {
                 <FieldLabel optional>Industry</FieldLabel>
                 <select name="industry" className={`${inputClass} cursor-pointer`}>
                   <option value="">Select your industry</option>
-                  <option value="Logistics">Logistics</option>
-                  <option value="Procurement">Procurement</option>
-                  <option value="Manufacturing">Manufacturing</option>
-                  <option value="Retail">Retail</option>
+                  <option value="Freight and logistics">Freight and logistics</option>
+                  <option value="Pharma and life sciences">Pharma and life sciences</option>
+                  <option value="Healthcare">Healthcare</option>
+                  <option value="Legal">Legal</option>
+                  <option value="Public sector">Public sector</option>
+                  <option value="Education">Education</option>
+                  <option value="Manufacturing and retail">Manufacturing and retail</option>
                   <option value="Technology">Technology</option>
                   <option value="Other">Other</option>
                 </select>

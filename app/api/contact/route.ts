@@ -27,7 +27,7 @@ export async function POST(req: Request) {
     await transporter.sendMail({
       from: mailFrom,
       to: mailTo,
-      subject: `New NordNeuron Inquiry - ${company || "General"}`,
+      subject: `New NordNeuron Inquiry - ${challenge || "General"} - ${company || "No company"}`,
       html: `
         <h2>New NordNeuron Inquiry</h2>
 
@@ -37,7 +37,7 @@ export async function POST(req: Request) {
         <p><strong>Email:</strong> ${email}</p>
         <p><strong>Website:</strong> ${website}</p>
         <p><strong>Industry:</strong> ${industry}</p>
-        <p><strong>Challenge:</strong> ${challenge}</p>
+        <p><strong>Topic:</strong> ${challenge}</p>
 
         <hr />
 
