@@ -18,15 +18,15 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NordNeuron | RFQ pricing for freight forwarders",
+  title: "NordNeuron | AI systems for operations-heavy work",
   description:
-    "NordNeuron turns RFQs in any format into clean lane tables priced from your own rate history. Built for Indian freight forwarders and NVOCCs.",
+    "NordNeuron designs and builds AI systems: RFQ Intelligence for freight forwarders, PharmaCare Intelligence for pharma teams, and custom AI, data and web builds for any industry.",
   icons: {
     icon: "/nordneuron-favicon.svg",
   },
   openGraph: {
-    title: "NordNeuron | RFQ pricing for freight forwarders",
-    description: "NordNeuron turns RFQs in any format into clean lane tables priced from your own rate history. Built for Indian freight forwarders and NVOCCs.",
+    title: "NordNeuron | AI systems for operations-heavy work",
+    description: "NordNeuron designs and builds AI systems: RFQ Intelligence for freight forwarders, PharmaCare Intelligence for pharma teams, and custom AI, data and web builds for any industry.",
     url: "https://nordneuron.com",
     siteName: "NordNeuron",
     images: [
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
         url: "https://nordneuron.com/architecture.png",
         width: 1200,
         height: 630,
-        alt: "NordNeuron: RFQ pricing for freight forwarders",
+        alt: "NordNeuron: AI systems for operations-heavy work",
       },
     ],
     locale: "en_US",
@@ -42,8 +42,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "NordNeuron | RFQ pricing for freight forwarders",
-    description: "NordNeuron turns RFQs in any format into clean lane tables priced from your own rate history. Built for Indian freight forwarders and NVOCCs.",
+    title: "NordNeuron | AI systems for operations-heavy work",
+    description: "NordNeuron designs and builds AI systems: RFQ Intelligence for freight forwarders, PharmaCare Intelligence for pharma teams, and custom AI, data and web builds for any industry.",
     images: ["https://nordneuron.com/architecture.png"],
   },
 };

@@ -39,12 +39,20 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     // Permanent (308): pankaj.nordneuron.com is the personal site's final address.
-    return movedPaths.map((path) => ({
+    const personal = movedPaths.map((path) => ({
       source: path,
       missing: [{ type: "host" as const, value: PHARMACARE_HOST }],
       destination: `${PERSONAL_SITE}${path}`,
       permanent: true,
     }));
+    // Labs became Services; the old test page is gone.
+    const site = [
+      { source: "/labs", destination: "/services", permanent: true },
+      { source: "/test-ai", destination: "/", permanent: true },
+      { source: "/freight", destination: "/products/rfq-intelligence", permanent: true },
+      { source: "/pharma", destination: "/products/pharmacare", permanent: true },
+    ].map((r) => ({ ...r, missing: [{ type: "host" as const, value: PHARMACARE_HOST }] }));
+    return [...personal, ...site];
   },
 };
 
