@@ -15,7 +15,13 @@ export default function Home() {
       <Navbar />
       <main id="main" className="bg-paper text-ink">
         {/* Hero */}
-        <section className="border-b border-rule pt-[var(--nav-h)]">
+        <section
+          className="steel border-b border-rule pt-[var(--nav-h)] bg-cover bg-[position:68%_center] max-md:bg-[position:24%_center]"
+          style={{
+            backgroundImage:
+              "linear-gradient(90deg, rgb(8 20 34 / 88%) 0%, rgb(8 20 34 / 72%) 48%, rgb(8 20 34 / 42%) 100%), url('/nordneuron-intelligence-campus.jpg')",
+          }}
+        >
           <div className="wrap py-16 md:py-24">
             <h1 className="max-w-[20ch] text-[length:clamp(2.75rem,3.6vw+1rem,4.75rem)] leading-[1.02]">
               We design and build AI systems for operations-heavy work.
