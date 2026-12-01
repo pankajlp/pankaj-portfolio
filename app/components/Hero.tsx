@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { sampleLanes } from "../lib/lanes";
+import { RFQ_DEMO } from "../lib/company";
 
 // The hero opens on the thing a pricing desk recognises: RFQ lines typed the
 // way they arrive, each resolving into the priced lane row it becomes. That
@@ -22,6 +23,9 @@ export default function Hero() {
             <Link href="/rfq" className="btn btn-quiet">How the pilot works</Link>
           </div>
           <p className="meta mt-5">Lane tables back within 24 hours. Your rates are never shared.</p>
+          <p className="meta mt-2">
+            <a href={RFQ_DEMO} target="_blank" rel="noopener noreferrer" className="link">Open the live demo</a>: read-only, synthetic freight data, no sign-up.
+          </p>
         </div>
 
         <figure className="m-0 lg:col-span-7">

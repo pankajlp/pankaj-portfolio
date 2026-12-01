@@ -60,6 +60,9 @@ export default function Home() {
                   </div>
                   <div className="mt-auto pt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
                     <Link href={p.cta.href} {...ext(p.cta.href)} className="btn">{p.cta.label}</Link>
+                    {p.demo && p.demo !== p.cta.href && (
+                      <a href={p.demo} target="_blank" rel="noopener noreferrer" className="link">Open the live demo</a>
+                    )}
                     <Link href={p.href} className="link">How {p.name} works</Link>
                   </div>
                 </article>
