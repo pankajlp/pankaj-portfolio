@@ -22,16 +22,20 @@ const movedPaths = [
   "/insights/mcp-in-production-what-it-takes-to-ship-reliable-agents",
 ];
 
-// pharmacare.nordneuron.com is the public PharmaCare demo. It runs on its own machine behind Tailscale Funnel; this
-// project only forwards that host's requests there (Funnel cannot serve a custom domain itself).
-const PHARMACARE_HOST = "pharmacare.nordneuron.com";
-const PHARMACARE_ORIGIN = "https://pharmacare.tail341e11.ts.net";
+// The public product demos run on their own machine behind Tailscale Funnel; this project only forwards each demo
+// host's requests there (Funnel cannot serve a custom domain itself).
+const DEMOS = [
+  { host: "pharmacare.nordneuron.com", origin: "https://pharmacare.tail341e11.ts.net" },
+  { host: "rfq.nordneuron.com", origin: "https://nordneuron.tail341e11.ts.net" },
+];
+// The site's own redirects must not touch the demo hosts.
+const notDemo = DEMOS.map((d) => ({ type: "host" as const, value: d.host }));
 
 const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
-        { source: "/:path*", has: [{ type: "host", value: PHARMACARE_HOST }], destination: `${PHARMACARE_ORIGIN}/:path*` },
+        ...DEMOS.map((d) => ({ source: "/:path*", has: [{ type: "host" as const, value: d.host }], destination: `${d.origin}/:path*` })),
       ],
       afterFiles: [],
       fallback: [],
@@ -41,7 +45,7 @@ const nextConfig: NextConfig = {
     // Permanent (308): pankaj.nordneuron.com is the personal site's final address.
     const personal = movedPaths.map((path) => ({
       source: path,
-      missing: [{ type: "host" as const, value: PHARMACARE_HOST }],
+      missing: notDemo,
       destination: `${PERSONAL_SITE}${path}`,
       permanent: true,
     }));
@@ -51,7 +55,7 @@ const nextConfig: NextConfig = {
       { source: "/test-ai", destination: "/", permanent: true },
       { source: "/freight", destination: "/products/rfq-intelligence", permanent: true },
       { source: "/pharma", destination: "/products/pharmacare", permanent: true },
-    ].map((r) => ({ ...r, missing: [{ type: "host" as const, value: PHARMACARE_HOST }] }));
+    ].map((r) => ({ ...r, missing: notDemo }));
     return [...personal, ...site];
   },
 };
