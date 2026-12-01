@@ -5,6 +5,7 @@ import Footer from "../components/Footer";
 import DemoDataNotice from "../components/DemoDataNotice";
 import RfqPilotForm from "./RfqPilotForm";
 import { sampleLanes as cleanRows } from "../lib/lanes";
+import { RFQ_DEMO } from "../lib/company";
 
 export const metadata: Metadata = {
   title: "Free RFQ Pilot for Freight Forwarders | NordNeuron",
@@ -93,6 +94,9 @@ export default function RfqPilotPage() {
               </a>
             )}
           </div>
+          <p className="meta mt-5">
+            Want to look first? <a href={RFQ_DEMO} target="_blank" rel="noopener noreferrer" className="link">Open the live demo</a>: read-only, synthetic freight data, no sign-up.
+          </p>
         </section>
 
         {/* Before and after: each messy line beside the row it becomes */}

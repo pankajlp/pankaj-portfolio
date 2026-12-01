@@ -10,7 +10,12 @@ export type Product = {
   sample: { label: string; value: string; note: string };
   href: string;
   cta: { label: string; href: string };
+  // A public read-only demo, shown beside the main call to action when that is something else.
+  demo?: string;
 };
+
+// The public RFQ Intelligence demo (read-only, synthetic freight data).
+export const RFQ_DEMO = "https://rfq.nordneuron.com";
 
 export const products: Product[] = [
   {
@@ -21,6 +26,7 @@ export const products: Product[] = [
     sample: { label: "NSA - JEA 2x20 GP", value: "$ 410", note: "Nhava Sheva to Jebel Ali, exact lane (illustrative)" },
     href: "/products/rfq-intelligence",
     cta: { label: "Try it free on 5 RFQs", href: "/rfq#pilot" },
+    demo: RFQ_DEMO,
   },
   {
     slug: "pharmacare",
