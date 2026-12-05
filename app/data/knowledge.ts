@@ -8,7 +8,8 @@ Overview:
 NordNeuron is a conceptual AI and data systems portfolio focused on supply chain intelligence, logistics analytics, procurement intelligence, operational automation, and enterprise AI workflows.
 
 Current offer: Free RFQ pilot for freight forwarders (nordneuron.com/rfq)
-- Who it is for: Indian SMB freight forwarders and NVOCCs, mainly their pricing and sales teams.
+- Who it is for: freight forwarders and NVOCCs in any country that answer customer RFQs and tenders (ocean FCL today), mainly their pricing and tender teams.
+- What the product does: takes the customer's RFQ file in any format into a standard lane template, splits the lanes to the pricing teams, merges what they return and fills in the customer's own file, with suggested rates from the forwarder's own history.
 - What they send: 5 real RFQs in any format (Excel, CSV, PDF, Word, forwarded email) plus their rate sheet or a few past quotes if available. Upload limit on the form is 4 MB in total; larger files can be emailed to contact@nordneuron.com.
 - What they get back: within 24 hours (working days), a clean lane table per RFQ (POL, POD, equipment, volume) with a suggested rate matched to the nearest lane in their own rate history, and a note on what each rate is based on.
 - Cost: free, no obligation. If it saves time, the next step is a conversation about running it every week.

@@ -10,7 +10,7 @@ import { RFQ_DEMO } from "../lib/company";
 export const metadata: Metadata = {
   title: "Free RFQ Pilot for Freight Forwarders | NordNeuron",
   description:
-    "Send us 5 real RFQs and your rate sheet. Get back clean lane tables with suggested rates from your own history within 24 hours. Free for Indian forwarders and NVOCCs.",
+    "Send us 5 real RFQs and your rate sheet. Get back clean lane tables with suggested rates from your own history within 24 hours. Free for freight forwarders and NVOCCs.",
   openGraph: {
     title: "Messy RFQ in. Priced lane table out. | NordNeuron",
     description:
