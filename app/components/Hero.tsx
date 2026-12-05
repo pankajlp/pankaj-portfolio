@@ -12,17 +12,18 @@ export default function Hero() {
       <div className="wrap grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-12 py-16 md:py-20 lg:grid-cols-12 lg:items-center lg:py-24">
         <div className="lg:col-span-5">
           <h1 className="max-w-[14ch] text-[length:clamp(2.75rem,3.4vw+1rem,4.5rem)] leading-[1.02]">
-            Every RFQ, priced from your own rates.
+            Answer every freight tender from one place.
           </h1>
           <p className="lead mt-6 text-ink-2">
-            Excel, PDF or a line in an email: RFQ Intelligence turns it into a clean lane table and
-            matches each lane to the nearest rate in your history. Built for Indian forwarders and NVOCCs.
+            The customer&apos;s RFQ arrives as Excel, PDF or an email. RFQ Intelligence maps it to your lane
+            template, splits it to your pricing teams, merges their returns and fills in the customer&apos;s
+            file, with a suggested rate from your history on each lane. For ocean forwarders and NVOCCs anywhere.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href="/rfq#pilot" className="btn">Try it free on 5 RFQs</Link>
             <Link href="/rfq" className="btn btn-quiet">How the pilot works</Link>
           </div>
-          <p className="meta mt-5">Lane tables back within 24 hours. Your rates are never shared.</p>
+          <p className="meta mt-5">Free pilot on 5 of your own RFQs. Your rates are never shared.</p>
           <p className="meta mt-2">
             <a href={RFQ_DEMO} target="_blank" rel="noopener noreferrer" className="link">Open the live demo</a>: read-only, synthetic freight data, no sign-up.
           </p>

@@ -11,9 +11,9 @@ export type SampleLane = {
 };
 
 export const sampleLanes: SampleLane[] = [
+  { raw: "SHA-RTM 4x40HC FAK, Q1 contract", pol: "Shanghai", pod: "Rotterdam", equip: "40HC × 4", rate: "$ 1,720", match: "Exact lane, Nov" },
+  { raw: "Savannah > HAM 2 x 20DV, 20t each", pol: "Savannah", pod: "Hamburg", equip: "20GP × 2", rate: "$ 1,150", match: "Exact lane, Oct" },
+  { raw: "ANR/HOU 40' reefer +4C x1 (pls quote ASAP)", pol: "Antwerp", pod: "Houston", equip: "40RF × 1", rate: "$ 3,400", match: "Nearest: Rotterdam" },
   { raw: "NSA - JEA 2x20 GP gen cargo, ready 15th", pol: "Nhava Sheva", pod: "Jebel Ali", equip: "20GP × 2", rate: "$ 410", match: "Exact lane, Aug" },
-  { raw: "mundra/HAM 40'HC x 3 monthly", pol: "Mundra", pod: "Hamburg", equip: "40HC × 3", rate: "$ 1,850", match: "Exact lane, Sep" },
-  { raw: "MAA to PKG 1x20 (pls quote ASAP)", pol: "Chennai", pod: "Port Klang", equip: "20GP × 1", rate: "$ 330", match: "Exact lane, Jul" },
-  { raw: "TKD ICD > FXT 40ft, FOB", pol: "ICD Tughlakabad", pod: "Felixstowe", equip: "40GP × 1", rate: "$ 2,050", match: "Via Nhava Sheva" },
-  { raw: "CCU-CGP lcl 6 cbm, 2.1 t", pol: "Kolkata", pod: "Chittagong", equip: "LCL 6 cbm", rate: "$ 38 / cbm", match: "Nearest: Haldia" },
+  { raw: "Busan to Felixstowe 1x40ft, FOB", pol: "Busan", pod: "Felixstowe", equip: "40GP × 1", rate: "$ 1,980", match: "Exact lane, Sep" },
 ];

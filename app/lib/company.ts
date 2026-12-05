@@ -22,8 +22,8 @@ export const products: Product[] = [
     slug: "rfq-intelligence",
     name: "RFQ Intelligence",
     audience: "Freight forwarders and NVOCCs",
-    promise: "Any RFQ, in any format, becomes a clean lane table priced from your own rate history.",
-    sample: { label: "NSA - JEA 2x20 GP", value: "$ 410", note: "Nhava Sheva to Jebel Ali, exact lane (illustrative)" },
+    promise: "Take in the customer's RFQ in any format, split it to your pricing teams, merge what comes back and fill in the customer's file.",
+    sample: { label: "SHA-RTM 4x40HC", value: "$ 1,720", note: "Shanghai to Rotterdam, exact lane (illustrative)" },
     href: "/products/rfq-intelligence",
     cta: { label: "Try it free on 5 RFQs", href: "/rfq#pilot" },
     demo: RFQ_DEMO,
@@ -84,7 +84,7 @@ export const builds: Build[] = [
   {
     name: "RFQ Intelligence",
     industry: "Freight",
-    summary: "Reads RFQs in Excel, PDF or email and prices each lane from the forwarder's own rate history.",
+    summary: "Takes a customer's RFQ in Excel, PDF or email through pricing teams, merged returns and the filled customer file.",
     href: "/products/rfq-intelligence",
   },
   {

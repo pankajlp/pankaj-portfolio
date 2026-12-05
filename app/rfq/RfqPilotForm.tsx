@@ -172,7 +172,7 @@ export default function RfqPilotForm() {
           id="pilot-message"
           name="message"
           rows={4}
-          placeholder="e.g. Mostly Nhava Sheva / Mundra exports, FCL, we quote 20 to 30 RFQs a week"
+          placeholder="e.g. Mostly Asia to North Europe FCL, three pricing teams, 20 to 30 RFQs a week"
           className={inputClass}
         />
       </div>
