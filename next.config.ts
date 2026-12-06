@@ -26,7 +26,9 @@ const movedPaths = [
 // host's requests there (Funnel cannot serve a custom domain itself).
 const DEMOS = [
   { host: "pharmacare.nordneuron.com", origin: "https://pharmacare.tail341e11.ts.net" },
-  { host: "rfq.nordneuron.com", origin: "https://nordneuron.tail341e11.ts.net" },
+  // The RFQ demo node was renamed from nordneuron to nordneuron-rfq on 6 Dec 2026: Tailscale stopped publishing public DNS
+  // for the old name (authoritative NXDOMAIN while Funnel was on), which made this rewrite fail with DNS_HOSTNAME_NOT_FOUND.
+  { host: "rfq.nordneuron.com", origin: "https://nordneuron-rfq.tail341e11.ts.net" },
 ];
 // The site's own redirects must not touch the demo hosts.
 const notDemo = DEMOS.map((d) => ({ type: "host" as const, value: d.host }));
