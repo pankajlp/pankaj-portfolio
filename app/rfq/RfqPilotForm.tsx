@@ -108,7 +108,7 @@ export default function RfqPilotForm() {
         </div>
         <div>
           <FieldLabel htmlFor="pilot-phone" optional>Phone or WhatsApp</FieldLabel>
-          <input id="pilot-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="+91 98xxx xxxxx" className={inputClass} />
+          <input id="pilot-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" placeholder="+ country code and number" className={inputClass} />
         </div>
       </div>
 
