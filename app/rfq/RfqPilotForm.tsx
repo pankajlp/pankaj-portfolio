@@ -96,15 +96,15 @@ export default function RfqPilotForm() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <FieldLabel htmlFor="pilot-name">Name</FieldLabel>
-          <input id="pilot-name" required name="name" autoComplete="name" placeholder="Rahul Mehta" className={inputClass} />
+          <input id="pilot-name" required name="name" autoComplete="name" placeholder="Your full name" className={inputClass} />
         </div>
         <div>
           <FieldLabel htmlFor="pilot-company">Company</FieldLabel>
-          <input id="pilot-company" required name="company" autoComplete="organization" placeholder="Mehta Freight Pvt Ltd" className={inputClass} />
+          <input id="pilot-company" required name="company" autoComplete="organization" placeholder="Your company" className={inputClass} />
         </div>
         <div>
           <FieldLabel htmlFor="pilot-email">Work email</FieldLabel>
-          <input id="pilot-email" required name="email" type="email" autoComplete="email" inputMode="email" placeholder="rahul@mehtafreight.in" className={inputClass} />
+          <input id="pilot-email" required name="email" type="email" autoComplete="email" inputMode="email" placeholder="you@company.com" className={inputClass} />
         </div>
         <div>
           <FieldLabel htmlFor="pilot-phone" optional>Phone or WhatsApp</FieldLabel>
