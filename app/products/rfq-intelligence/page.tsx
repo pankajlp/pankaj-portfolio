@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Navbar from "../../components/Navbar";
 import Hero from "../../components/Hero";
 import PilotSteps from "../../components/PilotSteps";
+import DemoVideo from "../../components/DemoVideo";
 import FeaturedProjects from "../../components/Featuredprojects";
 import LatestInsights from "../../components/LatestInsights";
 import Contact from "../../components/Contact";
@@ -21,6 +22,7 @@ export default function RfqIntelligencePage() {
       <Navbar />
       <main id="main" className="bg-paper text-ink">
         <Hero />
+        <DemoVideo />
         <PilotSteps />
         <FeaturedProjects />
         <LatestInsights />
