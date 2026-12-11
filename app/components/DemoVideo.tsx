@@ -23,7 +23,7 @@ export default function DemoVideo({ className = "section border-b border-rule" }
             Your browser cannot play this video. <a href="/video/rfq-intelligence-demo.mp4" className="link">Download it (MP4)</a>.
           </video>
           <figcaption className="meta mt-3">
-            Captions only, no sound. Recorded on the demo workspace: every customer, lane and rate in it is fictitious sample data.
+            Narrated, with captions. Recorded on the demo workspace: every customer, lane and rate in it is fictitious sample data.
           </figcaption>
         </figure>
       </div>
