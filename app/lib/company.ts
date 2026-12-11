@@ -139,7 +139,7 @@ export const steps = [
 ];
 
 export const trust = [
-  { title: "Freight background", description: "Five years of freight analytics, RFQ and rate-comparison tools at BDP and DB Schenker." },
+  { title: "Built for freight", description: "Made around how forwarders price RFQs: lanes, carrier returns and the customer's own file." },
   { title: "Open research", description: "Six public rechecks of published AI and prediction studies, code included." },
   { title: "Security by default", description: "Audit trails, MFA and each client's data kept separate." },
 ];
