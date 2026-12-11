@@ -10,7 +10,6 @@ import Footer from "../components/Footer";
 // What the enquiry is about. Product pages link here with ?topic=… to preselect.
 const challengeOptions = [
   "RFQ Intelligence",
-  "PharmaCare Intelligence",
   "AI agent or copilot",
   "Data and analytics",
   "Website or web app",
@@ -165,7 +164,6 @@ export default function ContactPage() {
                 <select name="industry" className={`${inputClass} cursor-pointer`}>
                   <option value="">Select your industry</option>
                   <option value="Freight and logistics">Freight and logistics</option>
-                  <option value="Pharma and life sciences">Pharma and life sciences</option>
                   <option value="Healthcare">Healthcare</option>
                   <option value="Legal">Legal</option>
                   <option value="Public sector">Public sector</option>

@@ -7,7 +7,7 @@ import { builds } from "../lib/company";
 export const metadata: Metadata = {
   title: "Work: products and builds across industries | NordNeuron",
   description:
-    "Products and custom builds by NordNeuron across freight, pharma, public services, legal, education, security and on-device AI.",
+    "Products and custom builds by NordNeuron across freight, public services, legal, education, security and on-device AI.",
   alternates: { canonical: "https://nordneuron.com/work" },
 };
 
