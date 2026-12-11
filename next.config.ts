@@ -25,7 +25,8 @@ const movedPaths = [
 // The public product demos run on their own machine behind Tailscale Funnel; this project only forwards each demo
 // host's requests there (Funnel cannot serve a custom domain itself).
 const DEMOS = [
-  { host: "pharmacare.nordneuron.com", origin: "https://pharmacare.tail341e11.ts.net" },
+  // PharmaCare is off the site for now: its demo host redirects to the freight product (see redirects below).
+  // To bring it back, restore: { host: "pharmacare.nordneuron.com", origin: "https://pharmacare.tail341e11.ts.net" },
   // The RFQ demo node was renamed from nordneuron to nordneuron-rfq on 6 Dec 2026: Tailscale stopped publishing public DNS
   // for the old name (authoritative NXDOMAIN while Funnel was on), which made this rewrite fail with DNS_HOSTNAME_NOT_FOUND.
   { host: "rfq.nordneuron.com", origin: "https://nordneuron-rfq.tail341e11.ts.net" },
@@ -62,7 +63,14 @@ const nextConfig: NextConfig = {
       { source: "/pharma", destination: "/products/rfq-intelligence", permanent: false },
       { source: "/products/pharmacare", destination: "/products/rfq-intelligence", permanent: false },
     ].map((r) => ({ ...r, missing: notDemo }));
-    return [...personal, ...site];
+    // The PharmaCare demo host is hidden for now: every path goes to the freight product.
+    const pharmaDemo = {
+      source: "/:path*",
+      has: [{ type: "host" as const, value: "pharmacare.nordneuron.com" }],
+      destination: "https://nordneuron.com/products/rfq-intelligence",
+      permanent: false,
+    };
+    return [pharmaDemo, ...personal, ...site];
   },
 };
 
