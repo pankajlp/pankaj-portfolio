@@ -67,6 +67,10 @@ export const services: Service[] = [
   },
 ];
 
+// For now the site is freight only: builds outside these industries stay in
+// the list below but are not shown. Add industries back here to show them.
+export const SHOWN_INDUSTRIES = ["Freight", "Logistics"];
+
 export type Build = {
   name: string;
   industry: string;
@@ -74,7 +78,7 @@ export type Build = {
   href: string;
 };
 
-export const builds: Build[] = [
+const builds: Build[] = [
   {
     name: "RFQ Intelligence",
     industry: "Freight",
@@ -124,6 +128,9 @@ export const builds: Build[] = [
     href: "https://github.com/pankajlp/ai-web-security-agent",
   },
 ];
+
+export const shownBuilds = builds.filter((b) => SHOWN_INDUSTRIES.includes(b.industry));
+
 
 export const steps = [
   { title: "Pilot on your data", description: "A working result on your own files within days. Free for our products." },

@@ -2,7 +2,7 @@ import Link from "next/link";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import AIAssistant from "./components/AIAssistant";
-import { products, services, builds, steps, trust, SHOW_SERVICES } from "./lib/company";
+import { products, services, shownBuilds, steps, trust, SHOW_SERVICES } from "./lib/company";
 
 const isExternal = (href: string) => href.startsWith("http");
 const ext = (href: string) => (isExternal(href) ? { target: "_blank", rel: "noopener noreferrer" } : {});
@@ -103,7 +103,7 @@ export default function Home() {
               <Link href="/work" className="link">All work</Link>
             </div>
             <ul className="m-0 p-0 list-none grid grid-cols-1 gap-[var(--gap-columns)] sm:grid-cols-2 lg:grid-cols-3">
-              {builds.slice(0, 6).map((b) => (
+              {shownBuilds.slice(0, 6).map((b) => (
                 <li key={b.name}>
                   <Link href={b.href} {...ext(b.href)} className="group block h-full border-t border-rule-2 pt-5">
                     <p className="meta m-0">{b.industry}</p>

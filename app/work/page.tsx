@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { builds } from "../lib/company";
+import { shownBuilds as builds } from "../lib/company";
 
 export const metadata: Metadata = {
-  title: "Work: products and builds across industries | NordNeuron",
+  title: "Work: freight and logistics systems | NordNeuron",
   description:
-    "Products and custom builds by NordNeuron across freight, public services, legal, education, security and on-device AI.",
+    "Freight and logistics systems built by NordNeuron: RFQ Intelligence, freight analytics and gate operations.",
   alternates: { canonical: "https://nordneuron.com/work" },
 };
 
@@ -22,8 +22,7 @@ export default function WorkPage() {
         <section className="wrap pt-16 pb-10 md:pt-24 md:pb-14">
           <h1>Work</h1>
           <p className="lead mt-6 text-ink-2 max-w-[60ch]">
-            Products we run and systems we&apos;ve built, across {industries.length} industries. Several are open source,
-            so you can read the code before you talk to us.
+            Freight and logistics systems we run and have built.
           </p>
           <nav aria-label="Industries" className="mt-8 flex flex-wrap gap-x-1 -ml-2">
             {industries.map((ind) => (
