@@ -178,10 +178,10 @@ export default function RfqPilotPage() {
           </div>
         </section>
 
-        {/* Your data, and who is behind it */}
+        {/* Your data */}
         <section className="section band">
           <div className="wrap grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-14 lg:grid-cols-12">
-            <div className="lg:col-span-6">
+            <div className="lg:col-span-8">
               <h2 className="mb-8">Your data</h2>
               <div className="rows">
                 {trust.map(({ title, description }) => (
@@ -192,13 +192,6 @@ export default function RfqPilotPage() {
                 ))}
               </div>
             </div>
-            <figure className="lg:col-span-5 lg:col-start-8 m-0 self-center">
-              <blockquote className="m-0 font-display text-2xl md:text-3xl leading-snug text-ink">
-                &ldquo;I spent 5 years in freight analytics at BDP and DB Schenker building RFQ and
-                rate-comparison tools. This is the tool I wished smaller forwarders had.&rdquo;
-              </blockquote>
-              <figcaption className="meta mt-6">Pankaj, founder, NordNeuron</figcaption>
-            </figure>
           </div>
         </section>
 
