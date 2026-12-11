@@ -3,6 +3,7 @@ import { FaWhatsapp } from "react-icons/fa";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import DemoDataNotice from "../components/DemoDataNotice";
+import DemoVideo from "../components/DemoVideo";
 import RfqPilotForm from "./RfqPilotForm";
 import { sampleLanes as cleanRows } from "../lib/lanes";
 import { RFQ_DEMO } from "../lib/company";
@@ -98,6 +99,9 @@ export default function RfqPilotPage() {
             Want to look first? <a href={RFQ_DEMO} target="_blank" rel="noopener noreferrer" className="link">Open the live demo</a>: read-only, synthetic freight data, no sign-up.
           </p>
         </section>
+
+        {/* The walkthrough video, before the static before-and-after */}
+        <DemoVideo className="pb-16 md:pb-20" />
 
         {/* Before and after: each messy line beside the row it becomes */}
         <section className="band py-16 md:py-20">
