@@ -25,8 +25,7 @@ export default function AboutPage() {
                 deadlines: freight quotes, insurance claims, safety reports, court lists.
               </p>
               <p>
-                We started in freight, where most of our founder&apos;s career was spent, and built RFQ Intelligence for
-                forwarders.
+                We started in freight and built RFQ Intelligence for forwarders.
               </p>
               <p>
                 Everything we ship is tested against data where the right answer is known, and decisions that matter stay
@@ -34,15 +33,6 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-          <aside className="panel lg:col-span-4 lg:col-start-9 p-6 h-fit">
-            <h2 className="text-lg font-semibold">Founder</h2>
-            <p className="mt-3 m-0 font-semibold">Pankaj Kumar</p>
-            <p className="meta mt-1 m-0">Data scientist. MSc Data Science, Liverpool John Moores University.</p>
-            <p className="text-ink-2 mt-4 m-0 text-sm">
-              Five years of freight analytics, then AI systems and independent research that rechecks published studies.
-            </p>
-            <a href="https://pankaj.nordneuron.com/about" className="link mt-4 inline-block">Pankaj&apos;s own site</a>
-          </aside>
         </section>
 
         <section className="section band">
