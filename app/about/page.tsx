@@ -7,7 +7,7 @@ import { trust } from "../lib/company";
 export const metadata: Metadata = {
   title: "About NordNeuron",
   description:
-    "NordNeuron is a small applied-AI company building a product for freight forwarders, and custom AI, data and web systems for teams in any industry.",
+    "NordNeuron is a small applied-AI company building RFQ Intelligence, a product for freight forwarders.",
   alternates: { canonical: "https://nordneuron.com/about" },
 };
 
@@ -26,8 +26,7 @@ export default function AboutPage() {
               </p>
               <p>
                 We started in freight, where most of our founder&apos;s career was spent, and built RFQ Intelligence for
-                forwarders. Alongside
-                our products we take on custom AI, data and web projects for teams in any industry.
+                forwarders.
               </p>
               <p>
                 Everything we ship is tested against data where the right answer is known, and decisions that matter stay

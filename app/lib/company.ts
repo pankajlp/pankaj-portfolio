@@ -30,6 +30,10 @@ export const products: Product[] = [
   },
 ];
 
+// Services are hidden from the site for now (nav, footer, home, contact);
+// /services redirects home. Flip this to bring them back.
+export const SHOW_SERVICES = false;
+
 export type Service = { id: string; title: string; summary: string; examples: string[] };
 
 export const services: Service[] = [

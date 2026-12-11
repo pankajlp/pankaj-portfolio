@@ -53,7 +53,9 @@ const nextConfig: NextConfig = {
     }));
     // Labs became Services; the old test page is gone.
     const site = [
-      { source: "/labs", destination: "/services", permanent: true },
+      { source: "/labs", destination: "/", permanent: false },
+      // Services are hidden for now (SHOW_SERVICES in app/lib/company.ts).
+      { source: "/services", destination: "/", permanent: false },
       { source: "/test-ai", destination: "/", permanent: true },
       { source: "/freight", destination: "/products/rfq-intelligence", permanent: true },
       // PharmaCare is off the site for now: send old links to the freight product.
