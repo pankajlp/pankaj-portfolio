@@ -8,7 +8,6 @@ import TransitionLink from "./TransitionLink";
 
 const PRODUCTS = [
   { label: "RFQ Intelligence", detail: "For freight forwarders", href: "/products/rfq-intelligence" },
-  { label: "PharmaCare Intelligence", detail: "For pharma access and safety teams", href: "/products/pharmacare" },
 ];
 
 const NAV_ITEMS = [

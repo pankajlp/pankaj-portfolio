@@ -1,5 +1,5 @@
-// Company-level content for nordneuron.com: the two products (shown as
-// equals), the four services, selected builds and how an engagement runs.
+// Company-level content for nordneuron.com: the product (RFQ Intelligence;
+// PharmaCare is off the site for now), the four services, selected builds and how an engagement runs.
 // Every number here has a stated source; nothing claims clients we don't have.
 
 export type Product = {
@@ -28,16 +28,6 @@ export const products: Product[] = [
     cta: { label: "Try it free on 5 RFQs", href: "/rfq#pilot" },
     demo: RFQ_DEMO,
   },
-  {
-    slug: "pharmacare",
-    name: "PharmaCare Intelligence",
-    audience: "Pharma patient-access, reimbursement and drug-safety teams",
-    promise:
-      "Patient access, claims, assistance programmes and safety intake in one place, with every decision kept with a person.",
-    sample: { label: "Claims defects caught", value: "98–100%", note: "on 2,000+ seeded defects in a fully synthetic test environment" },
-    href: "/products/pharmacare",
-    cta: { label: "Open the live demo", href: "https://pharmacare.nordneuron.com" },
-  },
 ];
 
 export type Service = { id: string; title: string; summary: string; examples: string[] };
@@ -48,7 +38,7 @@ export const services: Service[] = [
     title: "AI agents and copilots",
     summary:
       "Assistants that read your documents, emails and records, draft the work, and hand decisions to a person. Built on hosted or fully local models.",
-    examples: ["RFQ Intelligence", "PharmaCare Intelligence", "Hey Buddy"],
+    examples: ["RFQ Intelligence", "Hey Buddy", "Voice Twin"],
   },
   {
     id: "data",
@@ -86,12 +76,6 @@ export const builds: Build[] = [
     industry: "Freight",
     summary: "Takes a customer's RFQ in Excel, PDF or email through pricing teams, merged returns and the filled customer file.",
     href: "/products/rfq-intelligence",
-  },
-  {
-    name: "PharmaCare Intelligence",
-    industry: "Pharma",
-    summary: "Patient access, claims, assistance and pharmacovigilance intake with 12 agents and full audit trails.",
-    href: "/products/pharmacare",
   },
   {
     name: "Yojana Sahayak",

@@ -7,8 +7,8 @@ import { products, services, builds, steps, trust } from "./lib/company";
 const isExternal = (href: string) => href.startsWith("http");
 const ext = (href: string) => (isExternal(href) ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
-// Company home: what NordNeuron builds at a glance. The two products sit side
-// by side as equals; services, builds and proof follow.
+// Company home: what NordNeuron builds at a glance. The product comes first;
+// services, builds and proof follow.
 export default function Home() {
   return (
     <>
@@ -27,11 +27,11 @@ export default function Home() {
               We design and build AI systems for operations-heavy work.
             </h1>
             <p className="lead mt-6 text-ink-2 max-w-[56ch]">
-              Our own products for freight and pharma, and custom AI, data and web builds for teams in any industry.
+              RFQ Intelligence, our own product for freight forwarders, and custom AI, data and web builds for teams in any industry.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/contact" className="btn">Start a project</Link>
-              <a href="#products" className="btn btn-quiet">See our products</a>
+              <a href="#products" className="btn btn-quiet">See our product</a>
             </div>
           </div>
         </section>
@@ -40,12 +40,12 @@ export default function Home() {
         <section id="products" className="section band scroll-mt-[var(--nav-h)]">
           <div className="wrap">
             <div className="grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-4 md:grid-cols-12 md:items-end mb-10">
-              <h2 className="md:col-span-6">Our products</h2>
+              <h2 className="md:col-span-6">Our product</h2>
               <p className="lead text-ink-2 md:col-span-5 md:col-start-8">
-                Two products we built, run and keep improving. Each can be tried before anyone pays.
+                Built, run and improved by us. Try it on your own RFQs before anyone pays.
               </p>
             </div>
-            <div className="grid grid-cols-1 gap-[var(--gap-columns)] lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-[var(--gap-columns)]">
               {products.map((p) => (
                 <article key={p.slug} className="panel steel flex flex-col p-6 md:p-8">
                   <p className="meta m-0">{p.audience}</p>
@@ -149,7 +149,7 @@ export default function Home() {
           <div className="wrap grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <h2 className="text-[length:var(--text-display)] leading-none max-w-[14ch]">Tell us what you need built.</h2>
-              <p className="lead text-ink-2 mt-6">Freight, pharma, or something else entirely. You&apos;ll hear back within two working days.</p>
+              <p className="lead text-ink-2 mt-6">Freight, or something else entirely. You&apos;ll hear back within two working days.</p>
             </div>
             <div className="lg:col-span-4 lg:col-start-9 grid gap-6 justify-items-start">
               <Link href="/contact" className="btn">Start a project</Link>

@@ -56,7 +56,9 @@ const nextConfig: NextConfig = {
       { source: "/labs", destination: "/services", permanent: true },
       { source: "/test-ai", destination: "/", permanent: true },
       { source: "/freight", destination: "/products/rfq-intelligence", permanent: true },
-      { source: "/pharma", destination: "/products/pharmacare", permanent: true },
+      // PharmaCare is off the site for now: send old links to the freight product.
+      { source: "/pharma", destination: "/products/rfq-intelligence", permanent: false },
+      { source: "/products/pharmacare", destination: "/products/rfq-intelligence", permanent: false },
     ].map((r) => ({ ...r, missing: notDemo }));
     return [...personal, ...site];
   },
