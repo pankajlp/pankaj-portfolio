@@ -10,10 +10,6 @@ import Footer from "../components/Footer";
 // What the enquiry is about. Product pages link here with ?topic=… to preselect.
 const challengeOptions = [
   "RFQ Intelligence",
-  "AI agent or copilot",
-  "Data and analytics",
-  "Website or web app",
-  "AI evaluation or audit",
   "Something else",
 ];
 

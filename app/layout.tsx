@@ -30,13 +30,13 @@ const plexMono = localFont({
 export const metadata: Metadata = {
   title: "NordNeuron | AI systems for operations-heavy work",
   description:
-    "NordNeuron designs and builds AI systems: RFQ Intelligence for freight forwarders, and custom AI, data and web builds for any industry.",
+    "NordNeuron designs and builds AI systems: RFQ Intelligence, which takes freight forwarders from the customer's RFQ to a filled quote file.",
   icons: {
     icon: "/nordneuron-favicon.svg",
   },
   openGraph: {
     title: "NordNeuron | AI systems for operations-heavy work",
-    description: "NordNeuron designs and builds AI systems: RFQ Intelligence for freight forwarders, and custom AI, data and web builds for any industry.",
+    description: "NordNeuron designs and builds AI systems: RFQ Intelligence, which takes freight forwarders from the customer's RFQ to a filled quote file.",
     url: "https://nordneuron.com",
     siteName: "NordNeuron",
     images: [
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "NordNeuron | AI systems for operations-heavy work",
-    description: "NordNeuron designs and builds AI systems: RFQ Intelligence for freight forwarders, and custom AI, data and web builds for any industry.",
+    description: "NordNeuron designs and builds AI systems: RFQ Intelligence, which takes freight forwarders from the customer's RFQ to a filled quote file.",
     images: ["https://nordneuron.com/architecture.png"],
   },
 };

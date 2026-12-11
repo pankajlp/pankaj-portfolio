@@ -2,13 +2,13 @@ import Link from "next/link";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import AIAssistant from "./components/AIAssistant";
-import { products, services, builds, steps, trust } from "./lib/company";
+import { products, services, builds, steps, trust, SHOW_SERVICES } from "./lib/company";
 
 const isExternal = (href: string) => href.startsWith("http");
 const ext = (href: string) => (isExternal(href) ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
 // Company home: what NordNeuron builds at a glance. The product comes first;
-// services, builds and proof follow.
+// builds and proof follow (services are hidden for now).
 export default function Home() {
   return (
     <>
@@ -27,7 +27,7 @@ export default function Home() {
               We design and build AI systems for operations-heavy work.
             </h1>
             <p className="lead mt-6 text-ink-2 max-w-[56ch]">
-              RFQ Intelligence, our own product for freight forwarders, and custom AI, data and web builds for teams in any industry.
+              RFQ Intelligence takes freight forwarders from the customer&apos;s RFQ to a filled quote file, with your pricing teams in the loop.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/contact" className="btn">Start a project</Link>
@@ -71,7 +71,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Services */}
+        {/* Services (hidden for now) */}
+        {SHOW_SERVICES && (
         <section className="section">
           <div className="wrap grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
@@ -92,6 +93,7 @@ export default function Home() {
             </ul>
           </div>
         </section>
+        )}
 
         {/* Selected builds */}
         <section className="section band">
