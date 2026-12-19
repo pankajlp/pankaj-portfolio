@@ -1,10 +1,11 @@
 import { MetadataRoute } from "next";
+import { solutions } from "./lib/solutions";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://nordneuron.com";
 
   // Base routes
-  const routes = ["", "/products/rfq-intelligence", "/rfq", "/work", "/about", "/contact", "/insights"].map((route) => ({
+  const routes = ["", "/solutions", "/products/rfq-intelligence", "/rfq", "/work", "/about", "/contact", "/insights"].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
@@ -32,5 +33,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...routes, ...projects, ...insights];
+  const solutionPages = solutions.map((s) => ({
+    url: `${baseUrl}/solutions/${s.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  return [...routes, ...solutionPages, ...projects, ...insights];
 }

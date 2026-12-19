@@ -1,14 +1,25 @@
 import Link from "next/link";
+import { ArrowRight, Building2, Check, Server } from "lucide-react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import AIAssistant from "./components/AIAssistant";
-import { products, services, shownBuilds, steps, trust, SHOW_SERVICES } from "./lib/company";
+import DemoVideo from "./components/DemoVideo";
+import SolutionCard from "./components/SolutionCard";
+import SolutionIcon from "./components/SolutionIcon";
+import { services, trust, SHOW_SERVICES, RFQ_DEMO } from "./lib/company";
+import { lifecycle, roles, solutionBySlug, solutionGroups, solutions, solutionsIn } from "./lib/solutions";
 
-const isExternal = (href: string) => href.startsWith("http");
-const ext = (href: string) => (isExternal(href) ? { target: "_blank", rel: "noopener noreferrer" } : {});
+// Company home: one platform for the whole freight tender, shown as a set of solutions.
+// Every claim maps to a built feature (app/lib/solutions.ts); there are no invented figures.
+const facts = [
+  { value: String(solutions.length), label: "solutions in one platform" },
+  { value: "5", label: "steps from the customer's file to the quote" },
+  { value: "UN/LOCODE", label: "port matching, with unclear names flagged" },
+  { value: "Free", label: "pilot on 5 of your own RFQs" },
+];
 
-// Company home: what NordNeuron builds at a glance. The product comes first;
-// builds and proof follow (services are hidden for now).
+const capabilityTags = ["Excel, CSV and PDF tenders", "Pricing desk routing", "Cell-by-cell merge", "Multi-currency all-in", "Tender rounds", "Award per line", "Audit log", "Private install"];
+
 export default function Home() {
   return (
     <>
@@ -19,54 +30,140 @@ export default function Home() {
           className="steel border-b border-rule pt-[var(--nav-h)] bg-cover bg-[position:68%_center] max-md:bg-[position:24%_center]"
           style={{
             backgroundImage:
-              "linear-gradient(90deg, rgb(8 20 34 / 88%) 0%, rgb(8 20 34 / 72%) 48%, rgb(8 20 34 / 42%) 100%), url('/nordneuron-intelligence-campus.jpg')",
+              "linear-gradient(90deg, rgb(8 20 34 / 92%) 0%, rgb(8 20 34 / 78%) 50%, rgb(8 20 34 / 45%) 100%), url('/nordneuron-intelligence-campus.jpg')",
           }}
         >
-          <div className="wrap py-16 md:py-24">
-            <h1 className="max-w-[20ch] text-[length:clamp(2.75rem,3.6vw+1rem,4.75rem)] leading-[1.02]">
-              We design and build AI systems for operations-heavy work.
-            </h1>
-            <p className="lead mt-6 text-ink-2 max-w-[56ch]">
-              RFQ Intelligence takes freight forwarders from the customer&apos;s RFQ to a filled quote file, with your pricing teams in the loop.
+          <div className="wrap py-16 md:py-24 lg:py-28">
+            <p className="m-0 inline-flex items-center gap-2 rounded-[var(--radius-pill)] border border-rule-2 px-3 py-1 text-sm text-ink-2">
+              <span className="h-2 w-2 rounded-full bg-signal" aria-hidden="true" />
+              RFQ Intelligence for freight forwarders and NVOCCs
             </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Link href="/contact" className="btn">Start a project</Link>
-              <a href="#products" className="btn btn-quiet">See our product</a>
+            <h1 className="mt-6 max-w-[17ch] text-[length:clamp(2.75rem,4vw+1rem,5.25rem)] leading-[1.0]">
+              Every freight tender, from the customer&apos;s file to the award.
+            </h1>
+            <p className="lead mt-6 text-ink-2 max-w-[58ch]">
+              One platform for intake, pricing desks, rates, currency, the customer&apos;s own file and what you
+              learn afterwards. Built for forwarders who answer RFQs every week.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <Link href="/rfq#pilot" className="btn">Try it free on 5 RFQs</Link>
+              <Link href="/solutions" className="btn btn-quiet">Explore all solutions</Link>
+            </div>
+            <ul className="mt-12 m-0 p-0 list-none flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-2">
+              {capabilityTags.map((t) => (
+                <li key={t} className="inline-flex items-center gap-1.5"><Check size={14} aria-hidden="true" className="text-accent" />{t}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        {/* Facts strip */}
+        <section className="border-b border-rule bg-paper-2">
+          <dl className="wrap m-0 grid grid-cols-2 lg:grid-cols-4">
+            {facts.map((f, i) => (
+              <div key={f.label} className={`py-8 pr-4 ${i ? "lg:border-l lg:border-rule lg:pl-8" : ""} ${i % 2 ? "max-lg:border-l max-lg:border-rule max-lg:pl-4" : ""}`}>
+                <dt className="sr-only">{f.label}</dt>
+                <dd className="m-0 font-display font-semibold text-[length:var(--text-xl)] md:text-[length:var(--text-2xl)] leading-none text-accent">{f.value}</dd>
+                <dd className="m-0 mt-2 text-sm text-ink-2">{f.label}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        {/* The tender lifecycle */}
+        <section className="section">
+          <div className="wrap">
+            <div className="grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-4 md:grid-cols-12 md:items-end mb-12">
+              <h2 className="md:col-span-7 max-w-[18ch]">One flow, from the RFQ in the inbox to the lessons after.</h2>
+              <p className="lead text-ink-2 md:col-span-5 m-0">Each stage is a solution of its own. Pick the one that hurts most and start there.</p>
+            </div>
+            <ol className="m-0 p-0 list-none grid grid-cols-2 gap-[var(--gap-columns)] md:grid-cols-3 lg:grid-cols-6">
+              {lifecycle.map((stage, i) => {
+                const s = solutionBySlug(stage.slug)!;
+                return (
+                  <li key={stage.step} className="relative">
+                    <Link href={`/solutions/${s.slug}`} className="group block h-full border-t-2 border-accent pt-5">
+                      <p className="meta m-0 font-semibold">0{i + 1} &middot; {stage.step}</p>
+                      <SolutionIcon name={s.icon} className="mt-4" />
+                      <h3 className="mt-4 text-[length:var(--text-md)] font-semibold leading-snug group-hover:text-accent transition-colors">{s.name}</h3>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </section>
+
+        {/* Solutions catalogue */}
+        <section id="solutions" className="section band scroll-mt-[var(--nav-h)]">
+          <div className="wrap">
+            <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
+              <div>
+                <h2>Solutions for every part of the tender</h2>
+                <p className="lead text-ink-2 mt-4 mb-0 max-w-[56ch]">{solutions.length} solutions, all part of RFQ Intelligence, all working today.</p>
+              </div>
+              <Link href="/solutions" className="link inline-flex items-center gap-1.5">See all solutions <ArrowRight size={16} aria-hidden="true" /></Link>
+            </div>
+            <div className="grid grid-cols-1 gap-y-14">
+              {solutionGroups.map((g) => (
+                <div key={g.id} className="grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-6 lg:grid-cols-12">
+                  <div className="lg:col-span-3">
+                    <h3 className="text-[length:var(--text-xl)]">{g.name}</h3>
+                    <p className="text-ink-2 mt-2 mb-0 text-sm">{g.summary}</p>
+                  </div>
+                  <div className="lg:col-span-9 grid grid-cols-1 gap-[var(--gap-columns)] sm:grid-cols-2 xl:grid-cols-3">
+                    {solutionsIn(g.id).map((s) => <SolutionCard key={s.slug} s={s} />)}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* Products, shown as equals */}
-        <section id="products" className="section band scroll-mt-[var(--nav-h)]">
+        {/* Product walkthrough */}
+        <DemoVideo className="section border-b border-rule" />
+
+        {/* Who it's for */}
+        <section className="section band">
           <div className="wrap">
-            <div className="grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-4 md:grid-cols-12 md:items-end mb-10">
-              <h2 className="md:col-span-6">Our product</h2>
-              <p className="lead text-ink-2 md:col-span-5 md:col-start-8">
-                Built, run and improved by us. Try it on your own RFQs before anyone pays.
-              </p>
-            </div>
-            <div className="grid grid-cols-1 gap-[var(--gap-columns)]">
-              {products.map((p) => (
-                <article key={p.slug} className="panel steel flex flex-col p-6 md:p-8">
-                  <p className="meta m-0">{p.audience}</p>
-                  <h3 className="mt-2 text-[length:var(--text-2xl)]">{p.name}</h3>
-                  <p className="text-ink-2 mt-3 m-0 max-w-[48ch]">{p.promise}</p>
-                  <div className="mt-6 rounded-[var(--radius-card)] bg-paper-2 border border-rule px-4 py-3">
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                      <code className="text-sm text-muted">{p.sample.label}</code>
-                      <span className="text-xl font-semibold text-accent tabular-nums">{p.sample.value}</span>
-                    </div>
-                    <p className="meta mt-1 m-0">{p.sample.note}</p>
-                  </div>
-                  <div className="mt-auto pt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-                    <Link href={p.cta.href} {...ext(p.cta.href)} className="btn">{p.cta.label}</Link>
-                    {p.demo && p.demo !== p.cta.href && (
-                      <a href={p.demo} target="_blank" rel="noopener noreferrer" className="link">Open the live demo</a>
-                    )}
-                    <Link href={p.href} className="link">How {p.name} works</Link>
-                  </div>
+            <h2 className="mb-12 max-w-[20ch]">Built for every desk that touches a tender</h2>
+            <div className="grid grid-cols-1 gap-[var(--gap-columns)] md:grid-cols-2 xl:grid-cols-4">
+              {roles.map((r) => (
+                <article key={r.title} className="panel bg-paper p-6 flex flex-col">
+                  <h3 className="text-[length:var(--text-lg)]">{r.title}</h3>
+                  <p className="text-ink-2 mt-3 mb-0">{r.detail}</p>
+                  <ul className="mt-auto pt-6 m-0 p-0 list-none grid gap-2">
+                    {r.slugs.map((slug) => {
+                      const s = solutionBySlug(slug)!;
+                      return (
+                        <li key={slug}><Link href={`/solutions/${slug}`} className="link text-sm inline-flex items-center gap-1.5"><ArrowRight size={14} aria-hidden="true" />{s.name}</Link></li>
+                      );
+                    })}
+                  </ul>
                 </article>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Ways to run it */}
+        <section className="section">
+          <div className="wrap grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-10 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <h2>Run it the way your IT team wants</h2>
+              <p className="lead text-ink-2 mt-5 mb-0">Start with a free pilot. Keep it with us, or move it into your own office.</p>
+            </div>
+            <div className="lg:col-span-8 grid grid-cols-1 gap-[var(--gap-columns)] md:grid-cols-2">
+              <article className="panel p-6">
+                <Building2 size={26} aria-hidden="true" className="text-accent" />
+                <h3 className="mt-4 text-[length:var(--text-lg)]">Run by us</h3>
+                <p className="text-ink-2 mt-2 mb-0">We run the platform; your workspace and data are kept separate from every other customer&apos;s. The fastest way to start.</p>
+              </article>
+              <article className="panel p-6">
+                <Server size={26} aria-hidden="true" className="text-accent" />
+                <h3 className="mt-4 text-[length:var(--text-lg)]">In your office</h3>
+                <p className="text-ink-2 mt-2 mb-0">A private install for one organisation on its office network, with a local language model and internet access blocked.</p>
+              </article>
             </div>
           </div>
         </section>
@@ -95,46 +192,11 @@ export default function Home() {
         </section>
         )}
 
-        {/* Selected builds */}
-        <section className="section band">
-          <div className="wrap">
-            <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
-              <h2>Selected builds</h2>
-              <Link href="/work" className="link">All work</Link>
-            </div>
-            <ul className="m-0 p-0 list-none grid grid-cols-1 gap-[var(--gap-columns)] sm:grid-cols-2 lg:grid-cols-3">
-              {shownBuilds.slice(0, 6).map((b) => (
-                <li key={b.name}>
-                  <Link href={b.href} {...ext(b.href)} className="group block h-full border-t border-rule-2 pt-5">
-                    <p className="meta m-0">{b.industry}</p>
-                    <h3 className="mt-1 transition-colors duration-200 group-hover:text-accent">{b.name}</h3>
-                    <p className="text-ink-2 text-sm mt-2 m-0">{b.summary}</p>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* How we work: a real sequence, so the numbers carry meaning */}
-        <section className="section">
-          <div className="wrap">
-            <h2 className="mb-12">How we work</h2>
-            <ol className="m-0 p-0 list-none grid grid-cols-1 gap-[var(--gap-columns)] md:grid-cols-3 [counter-reset:step]">
-              {steps.map((step) => (
-                <li key={step.title} className="border-t border-rule-2 pt-6 [counter-increment:step] before:content-[counter(step)] before:block before:font-display before:text-[length:var(--text-display-s)] before:leading-none before:text-accent before:mb-5">
-                  <h3>{step.title}</h3>
-                  <p className="text-ink-2 mt-3 m-0">{step.description}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
 
         {/* Why trust us */}
         <section className="section band">
           <div className="wrap grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-10 lg:grid-cols-12">
-            <h2 className="lg:col-span-4">Why trust us</h2>
+            <h2 className="lg:col-span-4">Why forwarders can trust it</h2>
             <dl className="rows lg:col-span-8 m-0">
               {trust.map((t) => (
                 <div key={t.title} className="py-6 grid grid-cols-1 gap-2 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-[var(--gap-columns)]">
@@ -150,11 +212,12 @@ export default function Home() {
         <section className="section-l steel">
           <div className="wrap grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <h2 className="text-[length:var(--text-display)] leading-none max-w-[14ch]">Tell us what you need built.</h2>
-              <p className="lead text-ink-2 mt-6">Freight, or something else entirely. You&apos;ll hear back within two working days.</p>
+              <h2 className="text-[length:var(--text-display)] leading-none max-w-[14ch]">Send us five real RFQs.</h2>
+              <p className="lead text-ink-2 mt-6">In whatever shape they arrived. You get priced lane tables back within 24 hours, free, and decide from there.</p>
             </div>
-            <div className="lg:col-span-4 lg:col-start-9 grid gap-6 justify-items-start">
-              <Link href="/contact" className="btn">Start a project</Link>
+            <div className="lg:col-span-4 lg:col-start-9 grid gap-5 justify-items-start">
+              <Link href="/rfq#pilot" className="btn">Start the free pilot</Link>
+              <a href={RFQ_DEMO} target="_blank" rel="noopener noreferrer" className="link">Open the live demo</a>
               <a href="mailto:contact@nordneuron.com" className="link">contact@nordneuron.com</a>
             </div>
           </div>
