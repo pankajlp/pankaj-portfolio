@@ -25,7 +25,7 @@ export default function RFQDeltaCaseStudyPage() {
 
         {/* Meta */}
         <div className="mt-8 pb-10 border-b border-rule-2 text-sm text-muted flex items-center gap-3 flex-wrap">
-          <span>Pankaj Kumar</span>
+          <span>NordNeuron</span>
           <span>,</span>
           <span>Operational Intelligence</span>
           <span>,</span>

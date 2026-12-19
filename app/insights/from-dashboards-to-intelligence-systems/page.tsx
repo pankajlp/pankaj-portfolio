@@ -62,7 +62,7 @@ useEffect(() => {
 
         {/* Meta */}
         <div className="mt-8 pb-10 border-b border-rule-2 text-sm text-muted flex items-center gap-3 flex-wrap">
-          <span>Pankaj Kumar</span>
+          <span>NordNeuron</span>
           <span>,</span>
           <span>May 2026</span>
           <span>,</span>
