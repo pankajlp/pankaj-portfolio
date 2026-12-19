@@ -3,21 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 import TransitionLink from "./TransitionLink";
-
-const PRODUCTS = [
-  { label: "RFQ Intelligence", detail: "For freight forwarders", href: "/products/rfq-intelligence" },
-];
+import SolutionIcon from "./SolutionIcon";
+import { solutionGroups, solutionsIn } from "../lib/solutions";
 
 const NAV_ITEMS = [
+  { label: "Product", href: "/products/rfq-intelligence" },
+  { label: "Free pilot", href: "/rfq" },
   { label: "Work", href: "/work" },
   { label: "Insights", href: "/insights" },
   { label: "About", href: "/about" },
 ];
 
-// Freight pages keep the pilot as the one action; everywhere else it's a project enquiry.
-const FREIGHT_PATHS = ["/products/rfq-intelligence", "/rfq", "/projects", "/case-studies"];
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -26,8 +24,8 @@ export default function Navbar() {
   const [productsOpen, setProductsOpen] = useState(false);
   const productsRef = useRef<HTMLDivElement | null>(null);
 
-  const freight = FREIGHT_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
-  const cta = freight ? { label: "Try it free", href: "/rfq#pilot" } : { label: "Start a project", href: "/contact" };
+  // The site is freight only for now, so the one action everywhere is the pilot.
+  const cta = { label: "Try it free", href: "/rfq#pilot" };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -44,7 +42,7 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
-  // Close the Products menu on outside click or Escape.
+  // Close the Solutions menu on outside click or Escape.
   useEffect(() => {
     if (!productsOpen) return;
     const onDown = (e: MouseEvent) => {
@@ -62,7 +60,7 @@ export default function Navbar() {
   }, [productsOpen]);
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-  const productsActive = PRODUCTS.some((p) => isActive(p.href)) || pathname === "/rfq";
+  const productsActive = isActive("/solutions");
 
   return (
     <>
@@ -77,31 +75,49 @@ export default function Navbar() {
           </TransitionLink>
 
           <div className="hidden lg:flex items-center gap-1">
-            <div ref={productsRef} className="relative">
+            <div ref={productsRef}>
               <button
                 type="button"
                 className="nav-link gap-1"
                 aria-expanded={productsOpen}
-                aria-controls="products-menu"
+                aria-controls="solutions-menu"
                 aria-current={productsActive ? "true" : undefined}
                 onClick={() => setProductsOpen((v) => !v)}
               >
-                Products <ChevronDown size={14} aria-hidden="true" className={`transition-transform duration-200 ${productsOpen ? "rotate-180" : ""}`} />
+                Solutions <ChevronDown size={14} aria-hidden="true" className={`transition-transform duration-200 ${productsOpen ? "rotate-180" : ""}`} />
               </button>
               {productsOpen && (
-                <div id="products-menu" className="panel absolute left-0 top-full mt-2 w-80 p-2 shadow-[0_12px_32px_rgb(23_32_43/0.12)]">
-                  {PRODUCTS.map((p) => (
-                    <TransitionLink
-                      key={p.href}
-                      href={p.href}
-                      onClick={() => setProductsOpen(false)}
-                      className="block rounded-[var(--radius-control)] px-3 py-2.5 hover:bg-paper-3"
-                      aria-current={isActive(p.href) ? "page" : undefined}
-                    >
-                      <span className="block font-semibold text-ink">{p.label}</span>
-                      <span className="block meta">{p.detail}</span>
-                    </TransitionLink>
-                  ))}
+                <div id="solutions-menu" className="absolute left-0 right-0 top-full border-y border-rule-2 bg-paper shadow-[0_18px_40px_rgb(23_32_43/0.14)]">
+                  <div className="wrap grid grid-cols-5 gap-6 py-8">
+                    {solutionGroups.map((g) => (
+                      <div key={g.id}>
+                        <p className="meta m-0 mb-3 font-semibold uppercase tracking-[0.1em] text-[0.72rem]">{g.name}</p>
+                        <ul className="m-0 p-0 list-none grid gap-1">
+                          {solutionsIn(g.id).map((s) => (
+                            <li key={s.slug}>
+                              <TransitionLink
+                                href={`/solutions/${s.slug}`}
+                                onClick={() => setProductsOpen(false)}
+                                className="flex items-start gap-3 rounded-[var(--radius-control)] p-2 -ml-2 hover:bg-paper-3"
+                                aria-current={isActive(`/solutions/${s.slug}`) ? "page" : undefined}
+                              >
+                                <SolutionIcon name={s.icon} size={14} />
+                                <span className="text-sm font-semibold leading-snug text-ink">{s.name}</span>
+                              </TransitionLink>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="border-t border-rule bg-paper-2">
+                    <div className="wrap flex items-center justify-between gap-6 py-3">
+                      <p className="meta m-0">All part of RFQ Intelligence, for freight forwarders and NVOCCs.</p>
+                      <TransitionLink href="/solutions" onClick={() => setProductsOpen(false)} className="link text-sm inline-flex items-center gap-1.5">
+                        See all solutions <ArrowRight size={14} aria-hidden="true" />
+                      </TransitionLink>
+                    </div>
+                  </div>
                 </div>
               )}
             </div>
@@ -138,17 +154,27 @@ export default function Navbar() {
             className="fixed inset-0 z-[290] lg:hidden bg-paper pt-[var(--nav-h)] overflow-y-auto"
           >
             <nav aria-label="Menu" className="wrap flex flex-col py-8">
-              <p className="meta m-0 mb-1">Products</p>
-              <div className="rows mb-6">
-                {PRODUCTS.map((p) => (
-                  <TransitionLink
-                    key={p.href}
-                    href={p.href}
-                    onClick={() => setMenuOpen(false)}
-                    className={`block py-3 font-display text-2xl ${isActive(p.href) ? "text-accent" : "text-ink"}`}
-                  >
-                    {p.label}
-                  </TransitionLink>
+              <TransitionLink
+                href="/solutions"
+                onClick={() => setMenuOpen(false)}
+                className={`block py-3 font-display text-2xl ${isActive("/solutions") ? "text-accent" : "text-ink"}`}
+              >
+                Solutions
+              </TransitionLink>
+              <div className="mb-6 grid gap-4 border-t border-rule pt-4">
+                {solutionGroups.map((g) => (
+                  <div key={g.id}>
+                    <p className="meta m-0 mb-1 font-semibold">{g.name}</p>
+                    <ul className="m-0 p-0 list-none">
+                      {solutionsIn(g.id).map((s) => (
+                        <li key={s.slug}>
+                          <TransitionLink href={`/solutions/${s.slug}`} onClick={() => setMenuOpen(false)} className="block py-1.5 text-ink-2">
+                            {s.name}
+                          </TransitionLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
               </div>
               <div className="rows">
