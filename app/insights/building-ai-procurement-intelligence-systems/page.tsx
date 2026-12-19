@@ -1,6 +1,7 @@
 "use client";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 export default function ArticlePage() {
@@ -72,6 +73,14 @@ useEffect(() => {
           <span>,</span>
           <span>6 min read</span>
         </div>
+
+        {/* Cover */}
+        <figure className="mt-10">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-card border border-rule">
+            <Image src="/images/insights/procurement.webp" alt="Loose papers and spreadsheets swirling above a desk and converging into one neat stack" fill priority sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
+          </div>
+          <figcaption className="mt-3 text-xs text-muted">Illustration generated for NordNeuron.</figcaption>
+        </figure>
 
         {/* Section */}
 <section className="mt-2">
