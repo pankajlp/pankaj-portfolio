@@ -12,8 +12,8 @@ export default function InsightsPage() {
         <section className="wrap pt-20 pb-12 md:pt-24 md:pb-16">
           <h1>Insights</h1>
           <p className="lead mt-6 text-ink-2">
-            Field notes, essays, and analysis exploring AI-native systems,
-            logistics intelligence, and modern enterprise architecture.
+            Weekly notes on the freight market, tender practice and applied AI,
+            written for the people who price ocean freight.
           </p>
         </section>
 
