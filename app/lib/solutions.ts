@@ -2,14 +2,18 @@
 // today (source: the nordneuron-platform repo, its USER_GUIDE and PROJECT_STATUS). Nothing here is
 // planned work, and nothing claims a result we have not measured on real customer data.
 
-export type SolutionGroup = { id: string; name: string; summary: string };
+// Each group has a photo (public/images/solutions/<id>.webp). They were generated on our own
+// machine with ComfyUI and show no real company, person or place.
+export type SolutionGroup = { id: string; name: string; summary: string; image: string; imageAlt: string };
+
+const img = (id: string) => `/images/solutions/${id}.webp`;
 
 export const solutionGroups: SolutionGroup[] = [
-  { id: "receive", name: "Receive the tender", summary: "Read the customer's files and what they ask for, before anyone prices." },
-  { id: "price", name: "Price it with your teams", summary: "Send each pricing desk its part, check what comes back, settle the numbers." },
-  { id: "respond", name: "Respond and follow up", summary: "Answer in the customer's own file, round after round, and record the award." },
-  { id: "learn", name: "Learn from every tender", summary: "Turn the tenders you've answered into lane, carrier and margin insight." },
-  { id: "run", name: "Run it your way", summary: "Reference documents, repeatable routines, and where the platform runs." },
+  { id: "receive", name: "Receive the tender", summary: "Read the customer's files and what they ask for, before anyone prices.", image: img("receive"), imageAlt: "Printed tender documents and a laptop on a desk, with port cranes outside the window at dusk" },
+  { id: "price", name: "Price it with your teams", summary: "Send each pricing desk its part, check what comes back, settle the numbers.", image: img("price"), imageAlt: "A pricing team at their desks facing large screens of shipping routes" },
+  { id: "respond", name: "Respond and follow up", summary: "Answer in the customer's own file, round after round, and record the award.", image: img("respond"), imageAlt: "A container ship being loaded under gantry cranes at blue hour" },
+  { id: "learn", name: "Learn from every tender", summary: "Turn the tenders you've answered into lane, carrier and margin insight.", image: img("learn"), imageAlt: "Aerial view of a container yard laid out in a geometric grid" },
+  { id: "run", name: "Run it your way", summary: "Reference documents, repeatable routines, and where the platform runs.", image: img("run"), imageAlt: "A server cabinet with blue status lights behind glass in a quiet office" },
 ];
 
 export type Solution = {

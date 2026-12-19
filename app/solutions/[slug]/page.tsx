@@ -38,8 +38,13 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
     <>
       <Navbar />
       <main id="main" className="bg-paper text-ink">
-        <section className="steel pt-[var(--nav-h)]">
-          <div className="wrap py-16 md:py-20">
+        <section
+          className="steel pt-[var(--nav-h)] bg-cover bg-center"
+          style={{
+            backgroundImage: `linear-gradient(90deg, rgb(8 20 34 / 94%) 0%, rgb(8 20 34 / 82%) 50%, rgb(8 20 34 / 50%) 100%), url('${group.image}')`,
+          }}
+        >
+          <div className="wrap py-16 md:py-24">
             <nav aria-label="Breadcrumb" className="meta">
               <Link href="/solutions" className="link">Solutions</Link>
               <span aria-hidden="true"> / </span>

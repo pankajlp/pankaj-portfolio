@@ -38,12 +38,21 @@ export default function SolutionsPage() {
         {solutionGroups.map((g, i) => (
           <section key={g.id} id={g.id} className={`section scroll-mt-[var(--nav-h)] ${i % 2 ? "band" : ""}`}>
             <div className="wrap">
-              <div className="grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-3 md:grid-cols-12 md:items-end mb-10">
-                <div className="md:col-span-7">
+              <div className="grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-6 md:grid-cols-12 md:items-center mb-10">
+                <div className="md:col-span-5">
                   <p className="meta m-0 font-semibold text-accent">0{i + 1}</p>
                   <h2 className="mt-2">{g.name}</h2>
+                  <p className="lead text-ink-2 mt-4 mb-0">{g.summary}</p>
                 </div>
-                <p className="lead text-ink-2 m-0 md:col-span-5">{g.summary}</p>
+                {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP, no optimiser needed */}
+                <img
+                  src={g.image}
+                  alt={g.imageAlt}
+                  width={1344}
+                  height={768}
+                  loading={i ? "lazy" : "eager"}
+                  className="md:col-span-7 w-full aspect-[16/8] object-cover rounded-[var(--radius-card)] border border-rule"
+                />
               </div>
               <div className="grid grid-cols-1 gap-[var(--gap-columns)] sm:grid-cols-2 lg:grid-cols-3">
                 {solutionsIn(g.id).map((s) => <SolutionCard key={s.slug} s={s} />)}

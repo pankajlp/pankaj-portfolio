@@ -120,6 +120,25 @@ export default function Home() {
           </div>
         </section>
 
+        {/* Image band */}
+        <section
+          className="steel bg-cover bg-[position:85%_center]"
+          style={{
+            backgroundImage:
+              "linear-gradient(90deg, rgb(8 20 34 / 90%) 0%, rgb(8 20 34 / 70%) 45%, rgb(8 20 34 / 15%) 100%), url('/images/solutions/home-band.webp')",
+          }}
+        >
+          <div className="wrap py-24 md:py-32">
+            <p className="meta m-0 uppercase tracking-[0.12em] font-semibold">From the inbox to the quay</p>
+            <h2 className="mt-4 max-w-[18ch] text-[length:var(--text-display-s)] leading-[1.05]">Spend your time on the price, not the spreadsheet.</h2>
+            <p className="lead text-ink-2 mt-6 max-w-[48ch]">No retyping the customer&apos;s file, every returned cell checked before it counts, and every quote traceable to who priced it and when.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href="/rfq#pilot" className="btn">Try it free on 5 RFQs</Link>
+              <a href={RFQ_DEMO} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">Open the live demo</a>
+            </div>
+          </div>
+        </section>
+
         {/* Product walkthrough */}
         <DemoVideo className="section border-b border-rule" />
 
