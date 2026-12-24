@@ -47,7 +47,7 @@ export default function Home() {
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Link href="/rfq#pilot" className="btn">Try it free on 5 RFQs</Link>
-              <Link href="/solutions" className="btn btn-quiet">Explore all solutions</Link>
+              <Link href="/demo" className="btn btn-quiet">See the live demo</Link>
             </div>
             <ul className="mt-12 m-0 p-0 list-none flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink-2">
               {capabilityTags.map((t) => (

@@ -6,7 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://nordneuron.com";
 
   // Base routes
-  const routes = ["", "/solutions", "/products/rfq-intelligence", "/rfq", "/work", "/about", "/contact", "/insights"].map((route) => ({
+  const routes = ["", "/solutions", "/products/rfq-intelligence", "/demo", "/rfq", "/work", "/about", "/contact", "/insights"].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,

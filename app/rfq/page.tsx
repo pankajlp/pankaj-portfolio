@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     url: "https://nordneuron.com/rfq",
     siteName: "NordNeuron",
     type: "website",
+    images: [{ url: "https://nordneuron.com/images/share.png", width: 1200, height: 630, alt: "RFQ Intelligence for freight forwarders and NVOCCs" }],
   },
 };
 

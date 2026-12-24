@@ -7,6 +7,7 @@ import TransitionLink from "./TransitionLink";
 const LINKS = [
   { label: "Solutions", href: "/solutions" },
   { label: "RFQ Intelligence", href: "/products/rfq-intelligence" },
+  { label: "Live demo", href: "/demo" },
   { label: "Free pilot", href: "/rfq" },
   { label: "Work", href: "/work" },
   { label: "Insights", href: "/insights" },

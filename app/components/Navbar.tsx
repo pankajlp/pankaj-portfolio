@@ -10,6 +10,7 @@ import { solutionGroups, solutionsIn } from "../lib/solutions";
 
 const NAV_ITEMS = [
   { label: "Product", href: "/products/rfq-intelligence" },
+  { label: "Live demo", href: "/demo" },
   { label: "Free pilot", href: "/rfq" },
   { label: "Work", href: "/work" },
   { label: "Insights", href: "/insights" },

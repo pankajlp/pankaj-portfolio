@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     siteName: "NordNeuron",
     images: [
       {
-        url: "https://nordneuron.com/architecture.png",
+        url: "https://nordneuron.com/images/share.png",
         width: 1200,
         height: 630,
         alt: "NordNeuron: freight tender software for forwarders",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "NordNeuron | Freight tender software for forwarders",
     description: "RFQ Intelligence: one platform for freight forwarders to take every tender from the customer's file to the award: intake, pricing desks, rates, currency, the customer's file and analytics.",
-    images: ["https://nordneuron.com/architecture.png"],
+    images: ["https://nordneuron.com/images/share.png"],
   },
 };
 
