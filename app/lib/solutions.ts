@@ -67,7 +67,6 @@ export const solutions: Solution[] = [
     ],
     forWho: "Tender and pricing coordinators",
     screen: screen("rfq-inbox", "The RFQ inbox with two draft RFQs, each showing its lane count, reference and reply-by date", 556),
-    notInDemo: true,
   },
   {
     slug: "tender-brief",
@@ -103,7 +102,6 @@ export const solutions: Solution[] = [
     ],
     forWho: "Pricing teams and procurement",
     screen: screen("carrier-contracts", "Pre-fill from carrier contracts: six lanes with their contract rate, the contract file and the row it came from", 1036),
-    notInDemo: true,
   },
   {
     slug: "pricing-desk-routing",
