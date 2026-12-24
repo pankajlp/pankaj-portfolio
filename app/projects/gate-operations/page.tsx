@@ -1,5 +1,7 @@
+import { pageMetadata } from "../../lib/metadata";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
+import DemoDataNotice from "../../components/DemoDataNotice";
 const kpis = [
   {
     title: "Vehicles Processed",
@@ -72,6 +74,13 @@ const alerts = [
       "AI forecast indicates elevated inbound congestion risk between 2 PM and 4 PM.",
   },
 ];
+export const metadata = pageMetadata({
+  title: "Gate Operations Platform",
+  description:
+    "A gate and dock operations system for warehouses: vehicle tracking, dock visibility and gate workflows, shown with sample data.",
+  path: "/projects/gate-operations",
+});
+
 export default function GateOperationsPage() {
   return (
     <main id="main" className="min-h-dvh bg-paper text-ink pt-[var(--nav-h)]">
@@ -98,6 +107,7 @@ export default function GateOperationsPage() {
             designed for real-time vehicle tracking, dock visibility,
             operational automation, and intelligent warehouse movement management.
           </p>
+          <DemoDataNotice />
         </div>
       </div>
       {/* KPI Section */}

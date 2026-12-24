@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { articles } from "./insights";
 
 const SITE = "https://nordneuron.com";
-const FALLBACK_IMAGE = "/images/share.png";
+const FALLBACK_IMAGE = "/og.png";
 
 // Article pages are client components, so they cannot export metadata themselves and used to inherit the
 // homepage's title, URL and image when shared (LinkedIn, Slack, WhatsApp showed the homepage card). Each

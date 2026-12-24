@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
+import { SITE } from "./lib/metadata";
 
 export default function robots(): MetadataRoute.Robots {
-  return { rules: { userAgent: "*", allow: "/", disallow: "/api/" }, sitemap: "https://nordneuron.com/sitemap.xml" };
+  return { rules: { userAgent: "*", allow: "/", disallow: "/api/" }, sitemap: `${SITE}/sitemap.xml` };
 }

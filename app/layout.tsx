@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import Script from "next/script";
+import { pageMetadata, SITE } from "./lib/metadata";
 import "./globals.css";
 
 // One engineered family for everything: Plex Sans for headings and text,
@@ -28,34 +29,16 @@ const plexMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "NordNeuron | Freight tender software for forwarders",
-  description:
-    "RFQ Intelligence: one platform for freight forwarders to take every tender from the customer's file to the award: intake, pricing desks, rates, currency, the customer's file and analytics.",
-  icons: {
-    icon: "/nordneuron-favicon.svg",
-  },
-  openGraph: {
+  metadataBase: new URL(SITE),
+  ...pageMetadata({
     title: "NordNeuron | Freight tender software for forwarders",
-    description: "RFQ Intelligence: one platform for freight forwarders to take every tender from the customer's file to the award: intake, pricing desks, rates, currency, the customer's file and analytics.",
-    url: "https://nordneuron.com",
-    siteName: "NordNeuron",
-    images: [
-      {
-        url: "https://nordneuron.com/images/share.png",
-        width: 1200,
-        height: 630,
-        alt: "NordNeuron: freight tender software for forwarders",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "NordNeuron | Freight tender software for forwarders",
-    description: "RFQ Intelligence: one platform for freight forwarders to take every tender from the customer's file to the award: intake, pricing desks, rates, currency, the customer's file and analytics.",
-    images: ["https://nordneuron.com/images/share.png"],
-  },
+    description:
+      "One platform for freight forwarders to take every tender from the customer's file to the award: intake, pricing desks, contracts, rates and analytics.",
+    path: "/",
+  }),
+  // Each page sets its own canonical; a default here would point every page at the home page.
+  alternates: undefined,
+  icons: { icon: "/nordneuron-favicon.svg" },
 };
 
 export default function RootLayout({

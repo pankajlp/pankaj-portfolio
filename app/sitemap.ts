@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Project subpages
-  const projects = ["/projects/freight-intelligence", "/projects/gate-operations", "/projects/rfq-intelligence"].map((route) => ({
+  const projects = ["/projects/freight-intelligence", "/projects/gate-operations"].map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,

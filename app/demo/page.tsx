@@ -5,18 +5,19 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import DemoVideo from "../components/DemoVideo";
 import { RFQ_DEMO } from "../lib/company";
+import { SITE, pageMetadata } from "../lib/metadata";
 
-const TITLE = "Live Demo: Freight RFQ Software | NordNeuron";
-const TEXT =
-  "Click through one ocean freight tender in RFQ Intelligence, from the customer's Excel file to the award. Sample data, read-only, no sign-up.";
-const IMAGE = { url: "https://nordneuron.com/images/demo/share-demo.png", width: 1200, height: 630, alt: "RFQ Intelligence live demo: the award page of a sample freight tender" };
+const IMAGE = { url: `${SITE}/images/demo/share-demo.png`, width: 1200, height: 630, alt: "RFQ Intelligence live demo: the award page of a sample freight tender" };
+const base = pageMetadata({
+  title: "Live demo: freight RFQ software",
+  description: "Click through one ocean freight tender in RFQ Intelligence, from the customer's Excel file to the award. Sample data, read-only, no sign-up.",
+  path: "/demo",
+});
 
 export const metadata: Metadata = {
-  title: TITLE,
-  description: TEXT,
-  alternates: { canonical: "https://nordneuron.com/demo" },
-  openGraph: { title: TITLE, description: TEXT, url: "https://nordneuron.com/demo", siteName: "NordNeuron", type: "website", images: [IMAGE] },
-  twitter: { card: "summary_large_image", title: TITLE, description: TEXT, images: [IMAGE.url] },
+  ...base,
+  openGraph: { ...base.openGraph, images: [IMAGE] },
+  twitter: { ...base.twitter, images: [IMAGE.url] },
 };
 
 // The six stops of the demo's own guided tour, in its order: ?tour=n opens the demo at that stop

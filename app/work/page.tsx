@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/metadata";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { shownBuilds as builds } from "../lib/company";
 
-export const metadata: Metadata = {
-  title: "Work: freight and logistics systems | NordNeuron",
+export const metadata = pageMetadata({
+  title: "Work: freight and logistics systems",
   description:
     "Freight and logistics systems built by NordNeuron: RFQ Intelligence, freight analytics and gate operations.",
-  alternates: { canonical: "https://nordneuron.com/work" },
-};
+  path: "/work",
+});
 
 const isExternal = (href: string) => href.startsWith("http");
 
@@ -51,8 +51,8 @@ export default function WorkPage() {
             </div>
           ))}
           <p className="meta mt-12">
-            Research and personal projects, including six public rechecks of published studies, are on{" "}
-            <a href="https://pankaj.nordneuron.com/work" className="link">Pankaj&apos;s site</a>.
+            Research, including six public rechecks of published studies, is on{" "}
+            <a href="https://pankaj.nordneuron.com/work" className="link">a separate site</a>.
           </p>
         </section>
       </main>

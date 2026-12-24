@@ -1,5 +1,13 @@
+import { pageMetadata } from "../../lib/metadata";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
+export const metadata = pageMetadata({
+  title: "Case study: the Delta metric in RFQ pricing",
+  description:
+    "How one measure, the Delta, turned scattered RFQ pricing data into a clearer view of where a quote stands.",
+  path: "/case-studies/rfq-delta-intelligence",
+});
+
 export default function RFQDeltaCaseStudyPage() {
   return (
     <main id="main" className="min-h-dvh bg-paper text-ink pt-[var(--nav-h)]">
@@ -180,7 +188,7 @@ export default function RFQDeltaCaseStudyPage() {
           {/* Architecture Image */}
           <div className="mt-12 rounded-card overflow-hidden border border-rule-2 bg-paper-2">
             <img
-              src="/architecture.png"
+              src="/images/architecture.webp"
               alt="AI Procurement Intelligence Workflow"
               className="w-full object-cover"
             />
