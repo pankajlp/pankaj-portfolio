@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/metadata";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { trust } from "../lib/company";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "About NordNeuron",
   description:
-    "NordNeuron is a small applied-AI company building RFQ Intelligence, a product for freight forwarders.",
-  alternates: { canonical: "https://nordneuron.com/about" },
-};
+    "NordNeuron is a small applied-AI company building RFQ Intelligence, tender software for freight forwarders and NVOCCs.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (
@@ -21,11 +21,11 @@ export default function AboutPage() {
             <h1>About NordNeuron</h1>
             <div className="mt-8 space-y-5 text-ink-2 text-[length:var(--text-lead)] leading-[1.55] max-w-[60ch]">
               <p>
-                NordNeuron is a small applied-AI company. We build software for work that runs on documents, rules and
-                deadlines: freight quotes, insurance claims, safety reports, court lists.
+                NordNeuron is a small applied-AI company. We build software for freight work that runs on documents, rules
+                and deadlines.
               </p>
               <p>
-                We started in freight and built RFQ Intelligence for forwarders.
+                Our product, RFQ Intelligence, takes a customer&apos;s tender from the file in the inbox to the award, for forwarders and NVOCCs.
               </p>
               <p>
                 Everything we ship is tested against data where the right answer is known, and decisions that matter stay
@@ -51,8 +51,8 @@ export default function AboutPage() {
 
         <section className="section">
           <div className="wrap flex flex-col gap-3 sm:flex-row">
-            <Link href="/contact" className="btn">Start a project</Link>
-            <Link href="/work" className="btn btn-quiet">See the work</Link>
+            <Link href="/rfq#pilot" className="btn">Try it free on 5 RFQs</Link>
+            <Link href="/contact" className="btn btn-quiet">Talk to us</Link>
           </div>
         </section>
       </main>

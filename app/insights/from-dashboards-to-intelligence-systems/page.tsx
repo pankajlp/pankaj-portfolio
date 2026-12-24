@@ -205,7 +205,7 @@ useEffect(() => {
           {/* Callout */}
           <div className="mt-10 rounded-r-xl border-l-[3px] border-ink bg-paper px-6 py-6 text-md leading-[1.9] text-muted">
             <strong className="text-ink">The key insight:</strong> The
-            shift isn't about attaching a chatbot to a dashboard. It requires
+            shift isn&apos;t about attaching a chatbot to a dashboard. It requires
             rethinking the architecture itself, adding retrieval, reasoning,
             context injection, and workflow orchestration alongside traditional
             visualization.
@@ -221,7 +221,7 @@ useEffect(() => {
           <div className="mt-8 space-y-7 text-lg leading-[2] text-ink">
             <p>
               Building an intelligent operational system means combining
-              components that didn't traditionally belong in the same stack:
+              components that didn&apos;t traditionally belong in the same stack:
             </p>
           </div>
 
@@ -270,7 +270,7 @@ useEffect(() => {
 
             <p>
               Decision-making suffers not because data is absent, but because
-              it's disconnected. Intelligence systems help unify that context:
+              it&apos;s disconnected. Intelligence systems help unify that context:
             </p>
           </div>
 
@@ -309,7 +309,7 @@ useEffect(() => {
             <p>
               The future enterprise interface will likely combine analytics,
               automation, AI reasoning, and conversational access in a single
-              operational environment. Systems that don't just visualize
+              operational environment. Systems that don&apos;t just visualize
               operations, but actively participate in them.
             </p>
           </div>

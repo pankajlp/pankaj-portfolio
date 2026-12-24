@@ -58,6 +58,8 @@ const nextConfig: NextConfig = {
       // Services are hidden for now (SHOW_SERVICES in app/lib/company.ts).
       { source: "/services", destination: "/", permanent: false },
       { source: "/test-ai", destination: "/", permanent: true },
+      // The old mock-up of the product; the real one has its own page.
+      { source: "/projects/rfq-intelligence", destination: "/products/rfq-intelligence", permanent: true },
       { source: "/freight", destination: "/products/rfq-intelligence", permanent: true },
       // PharmaCare is off the site for now: send old links to the freight product.
       { source: "/pharma", destination: "/products/rfq-intelligence", permanent: false },

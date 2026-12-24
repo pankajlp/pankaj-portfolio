@@ -1,6 +1,6 @@
-import { Award, BookOpen, ChartColumn, Coins, FileInput, FileSpreadsheet, GitMerge, MessageSquareText, ShieldCheck, Sparkles, Split, Workflow, type LucideIcon } from "lucide-react";
+import { Award, BookOpen, ChartColumn, Coins, FileInput, FilePenLine, FileSpreadsheet, GitMerge, Inbox, MessageSquareText, ShieldCheck, Sparkles, Split, Workflow, type LucideIcon } from "lucide-react";
 
-const ICONS: Record<string, LucideIcon> = { Award, BookOpen, ChartColumn, Coins, FileInput, FileSpreadsheet, GitMerge, MessageSquareText, ShieldCheck, Sparkles, Split, Workflow };
+const ICONS: Record<string, LucideIcon> = { Award, BookOpen, ChartColumn, Coins, FileInput, FilePenLine, FileSpreadsheet, GitMerge, Inbox, MessageSquareText, ShieldCheck, Sparkles, Split, Workflow };
 
 // A solution's icon in a steel tile, so the catalogue reads as one set.
 export default function SolutionIcon({ name, size = 20, tone = "steel", className = "" }: { name: string; size?: number; tone?: "steel" | "signal"; className?: string }) {

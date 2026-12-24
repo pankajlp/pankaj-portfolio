@@ -1,6 +1,6 @@
+import { pageMetadata } from "../../lib/metadata";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
-import type { Metadata } from "next";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -19,11 +19,12 @@ import {
 const LIVE_URL = "https://nordneuron.github.io/nordneuron_logistics_AI/";
 const REPO_URL = "https://github.com/NordNeuron/nordneuron_logistics_AI";
 
-export const metadata: Metadata = {
-  title: "NordNeuron Logistics AI Suite | Runnable Full-Stack App",
+export const metadata = pageMetadata({
+  title: "NordNeuron Logistics AI Suite",
   description:
-    "A runnable logistics intelligence suite: multi-format RFQ extraction, freight calculation, 3D container load planning, HS-code lookup, demurrage risk, and ETA prediction. FastAPI + SQLite backend with a self-contained SPA.",
-};
+    "A runnable logistics suite: RFQ extraction, freight calculation, 3D container load planning, HS-code lookup, demurrage risk and ETA prediction.",
+  path: "/projects/nordneuron-logistics",
+});
 
 const modules = [
   {
@@ -107,10 +108,10 @@ export default function NordNeuronLogisticsPage() {
       {/* Hero */}
       <section className="relative wrap py-16 md:py-24">
         <div className="relative z-10 max-w-4xl">
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-medium leading-[0.95]">
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-medium leading-[0.95]">
             Ocean freight ops,<br />
             <span className="text-muted">end to end.</span>
-          </h2>
+          </h1>
           <p className="mt-8 text-ink-2 text-lg md:text-xl leading-relaxed max-w-2xl">
             Six logistics modules behind one dashboard, from parsing a messy tender
             spreadsheet into a structured RFQ, to pricing the lane, packing the box in

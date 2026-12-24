@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "../../lib/metadata";
+import { RFQ_DEMO } from "../../lib/company";
+import ProductShot from "../../components/ProductShot";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
@@ -17,11 +20,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const s = solutionBySlug((await params).slug);
   if (!s) return {};
-  return {
-    title: `${s.name} for freight forwarders | NordNeuron`,
-    description: `${s.tagline} ${s.problem}`,
-    alternates: { canonical: `https://nordneuron.com/solutions/${s.slug}` },
-  };
+  return pageMetadata({ title: `${s.name} for freight forwarders`, description: s.tagline, path: `/solutions/${s.slug}` });
 }
 
 export default async function SolutionPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -59,10 +58,19 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
             </div>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link href="/rfq#pilot" className="btn">Try it free on 5 RFQs</Link>
-              <a href="https://rfq.nordneuron.com" target="_blank" rel="noopener noreferrer" className="btn btn-quiet">Open the live demo</a>
+              {s.notInDemo
+                ? <Link href="/contact?topic=RFQ+Intelligence" className="btn btn-quiet">Ask for a walkthrough</Link>
+                : <a href={RFQ_DEMO} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">Open the live demo</a>}
             </div>
+            {s.notInDemo && <p className="meta mt-4 mb-0">New release: not in the public demo yet.</p>}
           </div>
         </section>
+
+        {s.screen && (
+          <section className="section border-b border-rule" aria-label={`${s.name} in the product`}>
+            <div className="wrap max-w-[1100px]"><ProductShot screen={s.screen} sizes="(min-width: 1100px) 1050px, (min-width: 640px) 100vw, 175vw" /></div>
+          </section>
+        )}
 
         <section className="section">
           <div className="wrap grid grid-cols-1 gap-x-[var(--gap-columns)] gap-y-12 lg:grid-cols-12">
