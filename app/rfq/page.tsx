@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/metadata";
 import { FaWhatsapp } from "react-icons/fa";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -8,19 +8,12 @@ import RfqPilotForm from "./RfqPilotForm";
 import { sampleLanes as cleanRows } from "../lib/lanes";
 import { RFQ_DEMO } from "../lib/company";
 
-export const metadata: Metadata = {
-  title: "Free RFQ Pilot for Freight Forwarders | NordNeuron",
+export const metadata = pageMetadata({
+  title: "Free RFQ pilot for freight forwarders",
   description:
-    "Send us 5 real RFQs and your rate sheet. Get back clean lane tables with suggested rates from your own history within 24 hours. Free for freight forwarders and NVOCCs.",
-  openGraph: {
-    title: "Messy RFQ in. Priced lane table out. | NordNeuron",
-    description:
-      "Free pilot for freight forwarders: 5 real RFQs turned into clean lane tables with suggested rates from your own rate history, within 24 hours.",
-    url: "https://nordneuron.com/rfq",
-    siteName: "NordNeuron",
-    type: "website",
-  },
-};
+    "Send us 5 real RFQs and your rate sheet. Get back clean lane tables with suggested rates from your own history within 24 hours, free.",
+  path: "/rfq",
+});
 
 // Digits only, with country code, e.g. 919876543210. Button is hidden when unset.
 const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "");

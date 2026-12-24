@@ -70,7 +70,7 @@ const tradeRoutes = [
   {
     pol: "Shanghai",
     pod: "Hamburg",
-    carrier: "Maersk",
+    carrier: "Line A",
     teu: 420,
     revenue: "$820K",
     margin: "18%",
@@ -78,7 +78,7 @@ const tradeRoutes = [
   {
     pol: "Singapore",
     pod: "Rotterdam",
-    carrier: "MSC",
+    carrier: "Line B",
     teu: 315,
     revenue: "$610K",
     margin: "14%",
@@ -86,7 +86,7 @@ const tradeRoutes = [
   {
     pol: "Nhava Sheva",
     pod: "Los Angeles",
-    carrier: "CMA CGM",
+    carrier: "Line C",
     teu: 510,
     revenue: "$1.2M",
     margin: "22%",
@@ -94,7 +94,7 @@ const tradeRoutes = [
   {
     pol: "Busan",
     pod: "Antwerp",
-    carrier: "Hapag-Lloyd",
+    carrier: "Line D",
     teu: 275,
     revenue: "$540K",
     margin: "16%",
@@ -114,7 +114,7 @@ const insights = [
   {
     title: "Carrier Optimization Opportunity",
     description:
-      "Switching selected EU lanes from MSC to Hapag-Lloyd could improve projected margins by 3.4%.",
+      "Switching selected EU lanes from Line B to Line D could improve projected margins by 3.4%.",
   },
 ];
 export default function FreightIntelligencePage() {
@@ -257,7 +257,7 @@ export default function FreightIntelligencePage() {
     </div>
 
     <div className="px-4 py-2 rounded-full border border-rule-2 bg-paper-3/50 text-ink text-sm">
-      Live Operations
+      Sample data
     </div>
   </div>
 

@@ -25,7 +25,13 @@ export type Solution = {
   problem: string;
   capabilities: { title: string; detail: string }[];
   forWho: string;
+  // A real screen of the product, on fictitious sample data (public/images/product).
+  screen?: { src: string; alt: string; width: number; height: number };
+  // Built and merged, but the public demo still runs the release before it.
+  notInDemo?: boolean;
 };
+
+const screen = (id: string, alt: string, height = 896) => ({ src: `/images/product/${id}.webp`, alt, width: 1510, height });
 
 export const solutions: Solution[] = [
   {
@@ -46,6 +52,24 @@ export const solutions: Solution[] = [
     forWho: "Tender and pricing coordinators",
   },
   {
+    slug: "rfq-inbox",
+    group: "receive",
+    icon: "Inbox",
+    name: "RFQ inbox",
+    tagline: "Customer RFQ emails turned into drafts, ready for a person to review.",
+    problem:
+      "Tenders land in a shared mailbox between everything else. Someone has to spot them, open the attachment and note the deadline before work can start.",
+    capabilities: [
+      { title: "Finds the RFQs", detail: "Emails with a lane table are picked out, with the reason each one was taken for an RFQ." },
+      { title: "The facts up front", detail: "Lane count, reference and reply-by date are read from the email and its files. An unknown customer is left for you to name." },
+      { title: "You create the RFQ", detail: "Each draft goes through the usual intake check. Nothing is created or sent by itself." },
+      { title: "Read-only mailbox", detail: "Your IT team gives read-only access and you press the button to check it. Or add emails saved as .eml files." },
+    ],
+    forWho: "Tender and pricing coordinators",
+    screen: screen("rfq-inbox", "The RFQ inbox with two draft RFQs, each showing its lane count, reference and reply-by date", 556),
+    notInDemo: true,
+  },
+  {
     slug: "tender-brief",
     group: "receive",
     icon: "BookOpen",
@@ -60,6 +84,26 @@ export const solutions: Solution[] = [
       { title: "Checked off by your team", detail: "The tender manager marks each topic checked, with a note." },
     ],
     forWho: "Tender managers",
+    screen: screen("tender-brief", "A tender brief: passages quoted from the customer's file, each with the sheet and rows it came from"),
+  },
+  {
+    slug: "carrier-contracts",
+    group: "price",
+    icon: "FilePenLine",
+    name: "Carrier contracts and pre-fill",
+    tagline: "Lanes your carrier contracts already cover are filled before the pricing desks start.",
+    problem:
+      "The rate is often already agreed, in a carrier's sheet nobody has opened since it was signed. Desks price the same lane again, or miss that the contract has expired.",
+    capabilities: [
+      { title: "One contract library", detail: "Carrier rate sheets in Excel, CSV or PDF, in the carrier's own layout, kept with their validity dates." },
+      { title: "Pre-fill in one step", detail: "Empty ocean-freight lanes get the cheapest valid contract rate, compared all-in within one currency. You see every lane before saving." },
+      { title: "Every cell has a source", detail: "Each filled cell names the contract and the row it came from." },
+      { title: "Send only the gaps", detail: "Pricing desks can receive just the lanes no contract covers." },
+      { title: "Expired means unused", detail: "Rates that are out of date, or have no validity dates, are never used to fill a lane." },
+    ],
+    forWho: "Pricing teams and procurement",
+    screen: screen("carrier-contracts", "Pre-fill from carrier contracts: six lanes with their contract rate, the contract file and the row it came from", 1036),
+    notInDemo: true,
   },
   {
     slug: "pricing-desk-routing",
@@ -76,6 +120,7 @@ export const solutions: Solution[] = [
       { title: "Who you're waiting for", detail: "Each team shows as waiting, with its reply-by date, and turns orange when a reply is late." },
     ],
     forWho: "Pricing coordinators and desk leads",
+    screen: screen("teams", "Nine pricing teams with the lanes, legs and volume each one receives"),
   },
   {
     slug: "returns-and-merge",
@@ -93,6 +138,7 @@ export const solutions: Solution[] = [
       { title: "Shared mailbox", detail: "Where it's set up, returns are read from the pricing mailbox. The mailbox is only read, never changed." },
     ],
     forWho: "Pricing coordinators",
+    screen: screen("returns", "Returned team files with the number of changed cells, changes outside the team's part, and problems found"),
   },
   {
     slug: "rate-suggestions",
@@ -122,6 +168,7 @@ export const solutions: Solution[] = [
       { title: "Missing stays missing", detail: "A lane without an exchange rate shows an empty all-in price, never 0." },
     ],
     forWho: "Pricing and tender teams",
+    screen: screen("all-in", "All-in price per container for each lane, with buy price, margin and price per day"),
   },
   {
     slug: "customer-file",
@@ -137,6 +184,7 @@ export const solutions: Solution[] = [
       { title: "Problem lanes shown", detail: "Lanes that can't be filled are listed with the reason and left empty, not guessed." },
     ],
     forWho: "Tender and sales teams",
+    screen: screen("customer-file", "Fill rules for the customer's file: which charges go into the all-in price"),
   },
   {
     slug: "rounds-and-award",
@@ -166,6 +214,7 @@ export const solutions: Solution[] = [
       { title: "Only your data", detail: "Every analysis uses the RFQs you uploaded, never sample or invented data." },
     ],
     forWho: "Pricing managers and management",
+    screen: screen("analytics", "Analysis of one RFQ round, lane by lane, with volume, decision and shipping line"),
   },
   {
     slug: "ask",
@@ -228,7 +277,7 @@ export const lifecycle = [
 
 // Who uses it, and which solutions they open first.
 export const roles = [
-  { title: "Pricing and tender teams", detail: "Intake, routing, merge and the customer's file, in one place instead of a mailbox and ten spreadsheets.", slugs: ["rfq-intake", "pricing-desk-routing", "returns-and-merge"] },
+  { title: "Pricing and tender teams", detail: "Intake, routing, merge and the customer's file, in one place instead of a mailbox and ten spreadsheets.", slugs: ["rfq-intake", "carrier-contracts", "returns-and-merge"] },
   { title: "Sales and key accounts", detail: "Know what was quoted to whom, in which round, and which lanes were won.", slugs: ["rounds-and-award", "ask"] },
   { title: "Management", detail: "Margin, carriers and lane trends across every tender, in one currency.", slugs: ["freight-analytics", "ask"] },
   { title: "IT and security", detail: "Data kept separate per organisation, an audit log, and a private install option.", slugs: ["security-and-deployment"] },

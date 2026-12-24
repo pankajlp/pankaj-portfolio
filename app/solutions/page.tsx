@@ -1,16 +1,16 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../lib/metadata";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import SolutionCard from "../components/SolutionCard";
 import { solutionGroups, solutionsIn, solutions } from "../lib/solutions";
 
-export const metadata: Metadata = {
-  title: "Solutions for freight forwarders: from RFQ intake to award | NordNeuron",
+export const metadata = pageMetadata({
+  title: "Solutions for freight forwarders: from RFQ intake to award",
   description:
-    "RFQ and tender intake, tender briefs, pricing desk routing, return checking, suggested rates, multi-currency all-in pricing, customer file fill, tender rounds, lane analytics and more, in one platform for freight forwarders.",
-  alternates: { canonical: "https://nordneuron.com/solutions" },
-};
+    "RFQ inbox and intake, tender briefs, carrier contracts, pricing desk routing, return checking, all-in pricing, customer file fill, rounds and analytics.",
+  path: "/solutions",
+});
 
 export default function SolutionsPage() {
   return (

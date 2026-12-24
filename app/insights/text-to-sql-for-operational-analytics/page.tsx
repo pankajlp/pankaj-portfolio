@@ -100,7 +100,7 @@ export default function ArticlePage() {
 
             <ul className="space-y-4 list-disc pl-6 text-lg leading-[2] text-ink">
               <li>Column aliasing and disambiguation in the prompt context</li>
-              <li>Business terminology mapping (what "lane" means in this context, what counts as "active" cargo)</li>
+              <li>Business terminology mapping (what &quot;lane&quot; means in this context, what counts as &quot;active&quot; cargo)</li>
               <li>Relationship documentation beyond foreign keys</li>
               <li>Example queries that demonstrate non-obvious joins</li>
             </ul>
@@ -144,7 +144,7 @@ export default function ArticlePage() {
             </p>
 
             <p>
-              "Last quarter's volume" requires resolving the current date, computing the quarter boundary, and mapping that to the correct date field in the schema. "Hamburg freight" requires resolving "Hamburg" to the port code the database actually uses. "Active shipments" requires knowing how the system defines active, which is usually not a single column flag.
+              &quot;Last quarter&apos;s volume&quot; requires resolving the current date, computing the quarter boundary, and mapping that to the correct date field in the schema. &quot;Hamburg freight&quot; requires resolving &quot;Hamburg&quot; to the port code the database actually uses. &quot;Active shipments&quot; requires knowing how the system defines active, which is usually not a single column flag.
             </p>
 
             <p>
@@ -165,7 +165,7 @@ export default function ArticlePage() {
 
           <div className="mt-8 space-y-7 text-lg leading-[2] text-ink">
             <p>
-              A fully documented operational schema is too large to inject into a model context window in its entirety. Token budgeting requires a retrieval step just for schema context: given the user's question, retrieve the relevant tables and columns rather than the entire schema.
+              A fully documented operational schema is too large to inject into a model context window in its entirety. Token budgeting requires a retrieval step just for schema context: given the user&apos;s question, retrieve the relevant tables and columns rather than the entire schema.
             </p>
 
             <p>
@@ -181,7 +181,7 @@ export default function ArticlePage() {
         {/* Section 5 */}
         <section className="mt-20">
           <h2 className="text-2xl leading-[1.2] font-display text-ink">
-            What "good enough" looks like
+            What &quot;good enough&quot; looks like
           </h2>
 
           <div className="mt-8 space-y-7 text-lg leading-[2] text-ink">

@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 import AIAssistant from "./components/AIAssistant";
 import DemoVideo from "./components/DemoVideo";
 import SolutionCard from "./components/SolutionCard";
+import ProductShot from "./components/ProductShot";
 import SolutionIcon from "./components/SolutionIcon";
 import { services, trust, SHOW_SERVICES, RFQ_DEMO } from "./lib/company";
 import { lifecycle, roles, solutionBySlug, solutionGroups, solutions, solutionsIn } from "./lib/solutions";
@@ -18,19 +19,37 @@ const facts = [
   { value: "Free", label: "pilot on 5 of your own RFQs" },
 ];
 
-const capabilityTags = ["Excel, CSV and PDF tenders", "Pricing desk routing", "Cell-by-cell merge", "Multi-currency all-in", "Tender rounds", "Award per line", "Audit log", "Private install"];
+const capabilityTags = ["Excel, CSV and PDF tenders", "Carrier contracts", "Pricing desk routing", "Cell-by-cell merge", "Multi-currency all-in", "Tender rounds", "Award per line", "Audit log", "Private install"];
+
+// Three real screens, in the order a tender meets them.
+const showcase = [
+  { slug: "carrier-contracts", title: "Start with the rates you already have", text: "Carrier contracts fill the lanes they cover, each cell naming its contract and row. Your desks price only the gaps." },
+  { slug: "returns-and-merge", title: "Check every return before it counts", text: "See how many cells each team changed, anything outside its part, and the problems to settle before you merge." },
+  { slug: "currency-and-all-in", title: "One all-in price per container", text: "Buy price, margin and price per day on every lane, in one currency. A lane without a rate stays empty." },
+];
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": "https://nordneuron.com/#org", name: "NordNeuron", url: "https://nordneuron.com", logo: "https://nordneuron.com/nordneuron-favicon.svg", email: "contact@nordneuron.com", sameAs: ["https://www.linkedin.com/company/nordneuron/", "https://github.com/NordNeuron"] },
+    { "@type": "WebSite", url: "https://nordneuron.com", name: "NordNeuron", publisher: { "@id": "https://nordneuron.com/#org" } },
+  ],
+};
+
+export const metadata = { alternates: { canonical: "https://nordneuron.com" } };
 
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <Navbar />
       <main id="main" className="bg-paper text-ink">
         {/* Hero */}
         <section
-          className="steel border-b border-rule pt-[var(--nav-h)] bg-cover bg-[position:68%_center] max-md:bg-[position:24%_center]"
+          className="steel border-b border-rule pt-[var(--nav-h)] bg-cover bg-[position:right_center]"
           style={{
             backgroundImage:
-              "linear-gradient(90deg, rgb(8 20 34 / 92%) 0%, rgb(8 20 34 / 78%) 50%, rgb(8 20 34 / 45%) 100%), url('/nordneuron-intelligence-campus.jpg')",
+              "linear-gradient(90deg, rgb(8 20 34 / 92%) 0%, rgb(8 20 34 / 74%) 45%, rgb(8 20 34 / 18%) 100%), url('/images/home-hero.webp')",
           }}
         >
           <div className="wrap py-16 md:py-24 lg:py-28">
@@ -91,6 +110,29 @@ export default function Home() {
                 );
               })}
             </ol>
+          </div>
+        </section>
+
+        {/* The product itself */}
+        <section className="section border-t border-rule">
+          <div className="wrap">
+            <h2 className="max-w-[20ch]">What your team sees</h2>
+            <p className="lead text-ink-2 mt-4 mb-14 max-w-[56ch]">Screens from RFQ Intelligence, on fictitious sample data.</p>
+            <div className="grid gap-16 md:gap-20">
+              {showcase.map((item, i) => {
+                const s = solutionBySlug(item.slug)!;
+                return (
+                  <div key={item.slug} className="grid grid-cols-1 items-center gap-x-[var(--gap-columns)] gap-y-8 lg:grid-cols-12">
+                    <div className={`lg:col-span-4 ${i % 2 ? "lg:order-2 lg:col-start-9" : ""}`}>
+                      <h3 className="text-[length:var(--text-2xl)] leading-tight">{item.title}</h3>
+                      <p className="text-ink-2 mt-4 mb-0">{item.text}</p>
+                      <Link href={`/solutions/${s.slug}`} className="link mt-6 inline-flex items-center gap-1.5">{s.name} <ArrowRight size={16} aria-hidden="true" /></Link>
+                    </div>
+                    <div className={`${i % 2 ? "lg:order-1 lg:col-span-7" : "lg:col-span-7 lg:col-start-6"}`}><ProductShot screen={s.screen!} caption={false} /></div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </section>
 

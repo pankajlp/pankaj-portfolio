@@ -8,28 +8,22 @@ const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY!,
 });
 
+const MAX_CHARS = 1000;
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
 
-    const userMessage = body.message;
+    const userMessage = typeof body.message === "string" ? body.message.trim() : "";
+    if (!userMessage || userMessage.length > MAX_CHARS) {
+      return NextResponse.json({ response: `Please send a question of up to ${MAX_CHARS} characters.` }, { status: 400 });
+    }
 
     const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
       contents: userMessage,
       config: {
-        systemInstruction: `
-${knowledgeBase}
-
-Answer as NordNeuron AI.
-
-Guidelines:
-- Be concise
-- Be technically strong
-- Sound enterprise-focused
-- Explain systems clearly
-- Avoid hallucinating fake clients
-`,
+        systemInstruction: knowledgeBase,
       },
     });
 
@@ -44,7 +38,7 @@ Guidelines:
     return NextResponse.json(
       {
         response:
-          "Something went wrong while connecting to NordNeuron AI.",
+          "The assistant couldn't answer just now. Try again, or email contact@nordneuron.com.",
       },
       {
         status: 500,

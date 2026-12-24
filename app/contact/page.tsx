@@ -10,29 +10,31 @@ import Footer from "../components/Footer";
 // What the enquiry is about. Product pages link here with ?topic=… to preselect.
 const challengeOptions = [
   "RFQ Intelligence",
+  "Free RFQ pilot",
+  "Private install",
   "Something else",
 ];
 
 const nextSteps = [
   {
-    title: "We review your inquiry",
+    title: "We read your message",
     description: "You'll hear back within 24 to 48 hours.",
   },
   {
-    title: "Intro call",
-    description: "A short conversation to understand your operations and goals.",
+    title: "A short call",
+    description: "A short conversation about how you answer RFQs today.",
   },
   {
-    title: "Proposal & roadmap",
-    description: "A clear scope, timeline, and plan, no obligation.",
+    title: "A proposal",
+    description: "A clear scope, timeline and price, with no obligation.",
   },
 ];
 
 const inputClass = "w-full";
 
-function FieldLabel({ children, optional }: { children: React.ReactNode; optional?: boolean }) {
+function FieldLabel({ children, optional, htmlFor }: { children: React.ReactNode; optional?: boolean; htmlFor: string }) {
   return (
-    <label className="label block mb-2">
+    <label htmlFor={htmlFor} className="label block mb-2">
       {children}
       {optional && <span className="ml-2">(optional)</span>}
     </label>
@@ -63,7 +65,6 @@ export default function ContactPage() {
       company: formData.get("company"),
       email: formData.get("email"),
       website: formData.get("website"),
-      industry: formData.get("industry"),
       challenge: selectedChallenge,
       message: formData.get("message"),
     };
@@ -91,29 +92,17 @@ export default function ContactPage() {
 
   if (submitted) {
     return (
-      <main className="min-h-dvh bg-paper text-ink flex items-center justify-center px-6">
-        <div className="max-w-2xl text-center">
-          <div className="text-ink font-display text-xs ">
-            NordNeuron
-          </div>
-
-          <h1 className="text-4xl md:text-5xl font-display font-medium text-ink leading-tight mt-6">
-            Thanks for reaching out.
-          </h1>
-
-          <p className="mt-6 text-muted text-base md:text-lg leading-relaxed">
-            We’ve received your information and will review your use case.
-            If there’s a good fit, we’ll get back to you within 24 to 48 hours.
-          </p>
-
-          <TransitionLink
-            href="/"
-            className="btn mt-10"
-          >
-            Back to home
-          </TransitionLink>
-        </div>
-      </main>
+      <>
+        <Navbar />
+        <main id="main" className="bg-paper text-ink pt-[var(--nav-h)]">
+          <section role="status" className="wrap py-24 md:py-32">
+            <h1 className="max-w-[16ch]">Thanks, your message is in.</h1>
+            <p className="lead mt-6 text-ink-2 max-w-[52ch]">You&apos;ll hear back within 24 to 48 hours.</p>
+            <TransitionLink href="/" className="btn mt-9">Back to home</TransitionLink>
+          </section>
+        </main>
+        <Footer />
+      </>
     );
   }
 
@@ -125,8 +114,8 @@ export default function ContactPage() {
         <section className="wrap pt-20 pb-12 md:pt-24 md:pb-16 border-b border-rule">
           <h1>Let&rsquo;s talk.</h1>
           <p className="lead mt-6 text-ink-2">
-            Tell us a little about your project, operational analytics, workflow
-            automation, AI initiatives, or anything in between. It takes two minutes.
+            Ask about RFQ Intelligence, the free pilot, or running it in your own office.
+            To send RFQs straight away, use the <TransitionLink href="/rfq#pilot" className="link">pilot form</TransitionLink>.
           </p>
         </section>
 
@@ -136,44 +125,30 @@ export default function ContactPage() {
           <form onSubmit={handleSubmit} className="lg:col-span-7 grid gap-12">
 
             <fieldset className="m-0 p-0 border-0">
-              <legend className="font-display text-2xl text-ink mb-6 p-0">About you</legend>
+              <legend className="font-display font-semibold text-2xl text-ink mb-6 p-0">About you</legend>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                  <FieldLabel>Name</FieldLabel>
-                  <input required name="name" placeholder="Your name" autoComplete="name" className={inputClass} />
+                  <FieldLabel htmlFor="contact-name">Name</FieldLabel>
+                  <input id="contact-name" required name="name" placeholder="Your name" autoComplete="name" className={inputClass} />
                 </div>
                 <div>
-                  <FieldLabel>Company</FieldLabel>
-                  <input required name="company" placeholder="Company name" autoComplete="organization" className={inputClass} />
+                  <FieldLabel htmlFor="contact-company">Company</FieldLabel>
+                  <input id="contact-company" required name="company" placeholder="Company name" autoComplete="organization" className={inputClass} />
                 </div>
                 <div>
-                  <FieldLabel>Work Email</FieldLabel>
-                  <input required name="email" type="email" placeholder="you@company.com" autoComplete="email" className={inputClass} />
+                  <FieldLabel htmlFor="contact-email">Work email</FieldLabel>
+                  <input id="contact-email" required name="email" type="email" placeholder="you@company.com" autoComplete="email" className={inputClass} />
                 </div>
                 <div>
-                  <FieldLabel optional>Company Website</FieldLabel>
-                  <input name="website" placeholder="company.com" className={inputClass} />
+                  <FieldLabel htmlFor="contact-website" optional>Company website</FieldLabel>
+                  <input id="contact-website" name="website" placeholder="company.com" className={inputClass} />
                 </div>
-              </div>
-              <div className="mt-6">
-                <FieldLabel optional>Industry</FieldLabel>
-                <select name="industry" className={`${inputClass} cursor-pointer`}>
-                  <option value="">Select your industry</option>
-                  <option value="Freight and logistics">Freight and logistics</option>
-                  <option value="Healthcare">Healthcare</option>
-                  <option value="Legal">Legal</option>
-                  <option value="Public sector">Public sector</option>
-                  <option value="Education">Education</option>
-                  <option value="Manufacturing and retail">Manufacturing and retail</option>
-                  <option value="Technology">Technology</option>
-                  <option value="Other">Other</option>
-                </select>
               </div>
             </fieldset>
 
             <fieldset className="m-0 p-0 border-0">
-              <legend className="font-display text-2xl text-ink mb-2 p-0">What do you need help with?</legend>
-              <p className="text-ink-2 text-sm mb-6">Pick the closest match, we&rsquo;ll figure out the details together.</p>
+              <legend className="font-display font-semibold text-2xl text-ink mb-2 p-0">What do you need help with?</legend>
+              <p className="text-ink-2 text-sm mb-6">Pick the closest match.</p>
               <div className="flex flex-wrap gap-3">
                 {challengeOptions.map((opt) => {
                   const isSelected = selectedChallenge === opt;
@@ -193,12 +168,12 @@ export default function ContactPage() {
             </fieldset>
 
             <fieldset className="m-0 p-0 border-0">
-              <legend className="font-display text-2xl text-ink mb-6 p-0">Tell us more</legend>
+              <legend className="font-display font-semibold text-2xl text-ink mb-6 p-0">Tell us more</legend>
               <textarea
                 name="message"
                 rows={6}
                 aria-label="Tell us more"
-                placeholder="Tell us about your workflow, challenge, or opportunity…"
+                placeholder="How many RFQs do you answer in a month, and what takes the most time?"
                 className={inputClass}
               />
             </fieldset>
@@ -207,9 +182,9 @@ export default function ContactPage() {
 
             <div className="flex flex-col sm:flex-row sm:items-center gap-5">
               <button type="submit" disabled={loading} aria-busy={loading} className="btn">
-                {loading ? "Submitting…" : "Submit inquiry"}
+                {loading ? "Sending…" : "Send message"}
               </button>
-              <p className="meta m-0">No spam, no obligation, we reply to every serious inquiry.</p>
+              <p className="meta m-0">No obligation. We use your details only to reply.</p>
             </div>
           </form>
 

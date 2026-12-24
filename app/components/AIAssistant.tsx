@@ -12,7 +12,7 @@ const SUGGESTED = [
   "How does the free RFQ pilot work?",
   "What file formats can I send?",
   "How do you keep our rates private?",
-  "What is the RFQ Intelligence Platform?",
+  "Can it use our carrier contracts?",
 ];
 
 export default function AIAssistant() {
@@ -97,7 +97,7 @@ export default function AIAssistant() {
         >
           <div className="shrink-0 border-b border-rule bg-paper-2 px-5 py-4">
             <h2 className="text-lg font-semibold">Ask NordNeuron</h2>
-            <p className="meta mt-1">About the RFQ pilot, the work, or how your data is handled.</p>
+            <p className="meta mt-1">About RFQ Intelligence, the free pilot, or how your data is handled.</p>
           </div>
 
           <div className="flex-1 space-y-3 overflow-y-auto px-4 py-4" aria-live="polite">
@@ -153,6 +153,7 @@ export default function AIAssistant() {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Ask a question"
+              maxLength={1000}
               autoComplete="off"
               enterKeyHint="send"
               className="min-w-0 flex-1"
