@@ -66,7 +66,7 @@ export const solutions: Solution[] = [
       { title: "Read-only mailbox", detail: "Your IT team gives read-only access and you press the button to check it. Or add emails saved as .eml files." },
     ],
     forWho: "Tender and pricing coordinators",
-    screen: screen("rfq-inbox", "The RFQ inbox with two draft RFQs, each showing its lane count, reference and reply-by date", 556),
+    screen: screen("rfq-inbox", "The RFQ inbox with two draft RFQs, each showing its lane count, reference and reply-by date", 458),
   },
   {
     slug: "tender-brief",
@@ -101,7 +101,7 @@ export const solutions: Solution[] = [
       { title: "Expired means unused", detail: "Rates that are out of date, or have no validity dates, are never used to fill a lane." },
     ],
     forWho: "Pricing teams and procurement",
-    screen: screen("carrier-contracts", "Pre-fill from carrier contracts: six lanes with their contract rate, the contract file and the row it came from", 1036),
+    screen: screen("carrier-contracts", "Pre-fill from carrier contracts: six lanes with their contract rate, the contract file and the row it came from"),
   },
   {
     slug: "pricing-desk-routing",
