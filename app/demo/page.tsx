@@ -7,7 +7,7 @@ import DemoVideo from "../components/DemoVideo";
 import { RFQ_DEMO } from "../lib/company";
 import { SITE, pageMetadata } from "../lib/metadata";
 
-const IMAGE = { url: `${SITE}/images/demo/share-demo.png`, width: 1200, height: 630, alt: "RFQ Intelligence live demo: the award page of a sample freight tender" };
+const IMAGE = { url: `${SITE}/images/demo/share-demo.png`, width: 1200, height: 630, alt: "RFQ Intelligence live demo: the summary page of a sample freight tender" };
 const base = pageMetadata({
   title: "Live demo: freight RFQ software",
   description: "Click through one ocean freight tender in RFQ Intelligence, from the customer's Excel file to the award. Sample data, read-only, no sign-up.",
@@ -57,14 +57,16 @@ export default function DemoPage() {
             <ol className="m-0 mt-10 grid list-none grid-cols-1 gap-x-[var(--gap-columns)] gap-y-14 p-0 md:grid-cols-2">
               {stops.map((s, i) => (
                 <li key={s.image}>
+                  <div className="overflow-hidden rounded-[var(--radius-card)] border border-rule">
                   <Image
                     src={`/images/demo/${s.image}.webp`}
                     alt={`${s.title}: the page in the live demo`}
                     width={1562}
                     height={977}
-                    sizes="(min-width: 768px) 46vw, 92vw"
-                    className="block h-auto w-full rounded-[var(--radius-card)] border border-rule"
+                    sizes="(min-width: 768px) 46vw, 160vw"
+                    className="block h-auto w-full max-sm:-ml-[31%] max-sm:w-[175%] max-sm:max-w-none"
                   />
+                  </div>
                   <h3 className="mt-5 mb-2">{i + 1}. {s.title}</h3>
                   <p className="m-0 max-w-[56ch] text-ink-2">{s.text}</p>
                   <a href={`${RFQ_DEMO}/?tour=${i + 1}`} target="_blank" rel="noopener noreferrer" className="link mt-3 inline-block" aria-label={`Open stop ${i + 1} in the demo: ${s.title}`}>
