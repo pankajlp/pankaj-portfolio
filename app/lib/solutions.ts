@@ -66,7 +66,7 @@ export const solutions: Solution[] = [
       { title: "Read-only mailbox", detail: "Your IT team gives read-only access and you press the button to check it. Or add emails saved as .eml files." },
     ],
     forWho: "Tender and pricing coordinators",
-    screen: screen("rfq-inbox", "The RFQ inbox with two draft RFQs, each showing its lane count, reference and reply-by date", 458),
+    screen: screen("rfq-inbox", "The RFQ inbox: a draft RFQ with its lane count, reference and reply-by date", 458),
   },
   {
     slug: "tender-brief",
@@ -101,7 +101,7 @@ export const solutions: Solution[] = [
       { title: "Expired means unused", detail: "Rates that are out of date, or have no validity dates, are never used to fill a lane." },
     ],
     forWho: "Pricing teams and procurement",
-    screen: screen("carrier-contracts", "Pre-fill from carrier contracts: six lanes with their contract rate, the contract file and the row it came from"),
+    screen: screen("carrier-contracts", "Pre-fill from carrier contracts: lanes with their contract rate, the contract and the row it came from"),
   },
   {
     slug: "pricing-desk-routing",
@@ -118,7 +118,7 @@ export const solutions: Solution[] = [
       { title: "Who you're waiting for", detail: "Each team shows as waiting, with its reply-by date, and turns orange when a reply is late." },
     ],
     forWho: "Pricing coordinators and desk leads",
-    screen: screen("teams", "Nine pricing teams with the lanes, legs and volume each one receives"),
+    screen: screen("teams", "Pricing teams with the lanes and legs each one receives"),
   },
   {
     slug: "returns-and-merge",
@@ -166,7 +166,7 @@ export const solutions: Solution[] = [
       { title: "Missing stays missing", detail: "A lane without an exchange rate shows an empty all-in price, never 0." },
     ],
     forWho: "Pricing and tender teams",
-    screen: screen("all-in", "All-in price per container for each lane, with buy price, margin and price per day"),
+    screen: screen("all-in", "All-in price per container for each lane, with buy price and margin"),
   },
   {
     slug: "customer-file",
