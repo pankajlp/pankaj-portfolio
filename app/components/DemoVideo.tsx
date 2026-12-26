@@ -1,5 +1,5 @@
-// The product walkthrough: one RFQ from the customer's file to the award, captions only.
-// preload="none" so the 10 MB file loads only when a visitor presses play.
+// The product walkthrough: one RFQ from the customer's file to the award, narrated and captioned.
+// preload="none" so the 11 MB file loads only when a visitor presses play.
 export default function DemoVideo({ className = "section border-b border-rule" }: { className?: string }) {
   return (
     <section className={className} aria-labelledby="demo-video">
