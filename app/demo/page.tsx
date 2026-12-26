@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import DemoVideo from "../components/DemoVideo";
+import Screenshot from "../components/Screenshot";
 import { RFQ_DEMO } from "../lib/company";
 import { SITE, pageMetadata } from "../lib/metadata";
 
@@ -58,13 +58,13 @@ export default function DemoPage() {
               {stops.map((s, i) => (
                 <li key={s.image}>
                   <div className="overflow-hidden rounded-[var(--radius-card)] border border-rule">
-                  <Image
+                  <Screenshot
                     src={`/images/demo/${s.image}.webp`}
+                    phone={`demo-${s.image}`}
                     alt={`${s.title}: the page in the live demo`}
                     width={1562}
                     height={977}
-                    sizes="(min-width: 768px) 46vw, 160vw"
-                    className="block h-auto w-full max-sm:-ml-[31%] max-sm:w-[175%] max-sm:max-w-none"
+                    sizes="(min-width: 768px) 46vw, 100vw"
                   />
                   </div>
                   <h3 className="mt-5 mb-2">{i + 1}. {s.title}</h3>

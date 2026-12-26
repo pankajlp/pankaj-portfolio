@@ -68,7 +68,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
 
         {s.screen && (
           <section className="section border-b border-rule" aria-label={`${s.name} in the product`}>
-            <div className="wrap max-w-[1100px]"><ProductShot screen={s.screen} sizes="(min-width: 1100px) 1050px, (min-width: 640px) 100vw, 175vw" /></div>
+            <div className="wrap max-w-[1100px]"><ProductShot screen={s.screen} sizes="(min-width: 1100px) 1050px, 100vw" /></div>
           </section>
         )}
 
